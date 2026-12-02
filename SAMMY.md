@@ -1,30 +1,30 @@
 # Sammy's guide
 
-You don't need to write code. Your jobs are the ones coders skip and judges love: real people, real data, and a submission that doesn't break.
+You don't need to write code. Any task in TRACKER.md marked "(steps in SAMMY.md)" has exact steps below. They're the jobs coders skip and judges love: real people, real data, and a submission that doesn't break.
 
 ## Step 0: Setup (15 minutes, Tuesday night)
 1. Make a GitHub account at [github.com/signup](https://github.com/signup). Text Nick your username.
 2. Watch your email for "invited you to collaborate." Click **Accept invitation**.
 3. Open the repo link Nick sends you. Click **TRACKER.md**.
 4. Click the **pencil icon** at the top right of the file.
-5. Find your first task, `- [ ] **Tue night** GitHub account made...`, and change `[ ]` to `[x]`. After `proof:` type `done`.
+5. To claim a task, type your name after `owner:`. To finish one, change `[ ]` to `[x]` and paste a link after `proof:`.
 6. Click the green **Commit changes** button, then **Commit changes** again in the popup.
 
-That's how you check off every task from now on.
+That's how you claim and check off every task.
 
 ## Step 1: Start every AI chat with this box
 Open ChatGPT or Claude.ai, start a new chat, and paste this first. Then paste the task prompt.
 
 ```
-CONTEXT: I'm on a 3 person team at a BYU hackathon (Daentra x Quant in Business x OpenAI Student Collective, Dec 1 to 4, 2026). The challenge: use PUBLIC data to build a product or model that helps hospitals understand a population's health or their network of healthcare providers. Judges reward (1) creative use of unexpected data, (2) a model we train ourselves, (3) results that are useful to hospitals. Daentra's mission: "Healthcare runs on what people say happened." They build sensors that create one verified record of each visit, read by everyone who depends on it. Our angle: instead of targeting hospitals directly, win the people and places AROUND a hospital (clinics, pharmacies, schools, EMS, employers) so the hospital has to join. I am not technical. Give me exact steps and real links, no jargon. If you aren't sure a link or fact is real, say so.
+CONTEXT: I'm on a 3 person team at a BYU hackathon (Daentra x Quant in Business x OpenAI Student Collective, Dec 1 to 4, 2026). The challenge: use PUBLIC data to build a product or model that helps hospitals understand a population's health or their network of healthcare providers. Judges reward (1) creative use of unexpected data, (2) a model we train ourselves, (3) results that are useful to hospitals. Daentra's mission: "Healthcare runs on what people say happened." They build sensors that create one verified record of each visit, read by everyone who depends on it. An angle we're exploring: hospitals are slow to adopt anything, so instead of selling to them, win the people and places AROUND a hospital (clinics, dentists, pharmacies, nursing homes, schools, EMS) so the hospital has to join. I am not technical. Give me exact steps and real links, no jargon. If you aren't sure a link or fact is real, say so.
 ```
 
 ## Task A: Dataset hunt (due Wednesday noon)
-Goal: 10 free public datasets that show what's happening around a hospital before patients show up.
+Goal: 10 free public datasets about community health, healthcare providers, or what's happening around hospitals.
 
 1. After the context box, paste:
 ```
-List 15 free, public, downloadable datasets for the United States (Utah if possible) that could signal hospital demand or community health BEFORE people show up at a hospital. Think unexpected: wastewater virus levels, school absences, pharmacy or over the counter sales, Google searches, 911 or EMS calls, air quality, weather, flu reports, provider directories, doctor referral data. For each one give: name, who publishes it, exact URL, how often it updates, the smallest area it covers (county, zip code, or single hospital), and whether you can download a CSV without making an account.
+List 15 free, public, downloadable datasets for the United States (Utah if possible) about community health, healthcare providers, or anything happening around hospitals. Think unexpected, not the obvious hospital stats: dental exams, nursing home staffing, people on home medical equipment, power outages, obituaries, school absences, pharmacy data, Medicare billing, provider directories, weather, air quality. For each one give: name, who publishes it, exact URL, how often it updates, the smallest area it covers (county, zip code, or single hospital), and whether you can download a CSV without making an account.
 ```
 2. **Open every link it gives you.** AI makes up links. Only keep the ones that open and have a download button or a data table.
 3. Make a Google Sheet called `Daentra datasets` with these columns: Name | Publisher | URL | Updates how often | Smallest area | CSV without login? | Notes.
