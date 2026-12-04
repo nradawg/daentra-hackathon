@@ -45,11 +45,21 @@ In dental, the patient comes to the chair, so the camera sits on the light. In r
 - **Insurers:** fewer disputed claims.
 - **HISA:** records made at the moment of treatment, not typed in later.
 
-## Who pays (our proposal)
+## Who pays, and how much (our proposal)
 
-The vet carries the camera, so the vet buys it, starting at Daentra's dental price of $695. A fee of $1 or more per treatment goes on the vet bill the owner already pays, the way dental visits cost $1 each. Vets already pay $99 a month for Coggo AI, a record tool with no camera. So the answer to the owner is: you would not buy the camera. Your vet would. You would see a small line on your bill, and you would get the record.
+The vet carries the camera, so the vet buys it: **$7,900 per camera**. A **$10 fee per treatment** goes on the vet bill the owner already pays. So the answer to the owner is: you would not buy the camera. Your vet would. You would see a small line on your bill, and you would get the record.
 
-Later, insurers pay or give a discount for horses with verified records, because the record lowers their risk. Horse pricing is not set. These numbers are Daentra's dental prices, used as the model.
+Why those prices are fair:
+- **The penalty is bigger.** One New York vet was fined $25,000 and suspended for two years for failing to report more than 3,000 treatments (TDN; he is appealing). The camera costs under a third of one fine.
+- **The treatment is bigger.** One joint injection runs $200 to $1,000 (PetMD; The Horse). $10 is 1% to 5% of the treatment.
+- **The money already moves through the vet bill.** Owners spend about $300 to $600 a month per horse on vet bills (owner and trainer surveys; these vary widely).
+- **Vets already pay for less.** Coggo AI charges $99 a vet a month for a record tool with no camera.
+
+Daentra charges dentists $695 per room and $1 a visit. Racing can pay more: one camera covers a vet's whole rounds, it has to be rugged and run on a battery, and a missing record costs five figures and a license.
+
+Later, insurers pay or give a discount for horses with verified records. Racehorse insurance runs about 4% to 6.5% of the horse's value a year (DRF; Marshall+Sterling). On the $175,807 average Keeneland yearling, that is about $7,000 to $11,400 a year per horse.
+
+Nobody has agreed to these prices yet. The stakes support them, and the first pilot vet is the real test.
 
 ## What Daentra has to build
 
