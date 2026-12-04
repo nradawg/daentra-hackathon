@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daentra: where to go next</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0f0903;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+section { box-sizing:border-box; padding:128px 128px 160px; display:flex; flex-direction:column; background:#f7f3ee; color:#0f0903; font-family:'Inter', Arial, sans-serif; }
+section.dark { background:#0f0903; color:#f7f3ee; justify-content:center; padding:128px; }
+.eyebrow { font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#a35a17; margin:0 0 24px; }
+section.dark .eyebrow { color:#cc7c2c; }
+h1 { font-family:'Merriweather', Georgia, serif; font-size:96px; font-weight:700; line-height:1.1; margin:0; color:#0f0903; }
+section.dark h1 { color:#f7f3ee; width:1500px; }
+h2 { font-family:'Merriweather', Georgia, serif; font-size:64px; font-weight:700; line-height:1.15; margin:0; color:#0f0903; }
+h3 { font-family:'Inter', Arial, sans-serif; font-size:32px; font-weight:600; line-height:1.25; margin:0 0 12px; }
+.why { font-size:36px; line-height:1.4; color:#4a3a2c; margin:24px 0 0; }
+section.dark .why { color:#d9cfc0; margin-top:40px; font-size:32px; }
+.label { font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#a35a17; margin:40px 0 16px; }
+.compare { display:flex; flex-direction:row; align-items:stretch; gap:40px; }
+.card { flex:1; border-radius:12px; padding:30px 40px; }
+.card.then { background:#efe8df; }
+.card.now { background:#0f0903; }
+.card .tag { font-size:24px; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin:0 0 12px; }
+.card.then .tag { color:#7d6248; }
+.card.now .tag { color:#cc7c2c; }
+.card .txt { font-size:32px; line-height:1.4; margin:0; }
+.card.then .txt { color:#4a3a2c; }
+.card.now .txt { color:#f7f3ee; }
+.arrow { width:72px; height:36px; background:#cc7c2c; align-self:center; }
+.sub { font-size:30px; line-height:1.4; color:#4a3a2c; margin:20px 0 40px; width:1400px; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; line-height:1.3; color:#7d6248; margin:0; }
+@keyframes rise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.prices { display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; }
+.price .num { font-family:'Merriweather', Georgia, serif; font-size:56px; font-weight:700; line-height:1.1; color:#a35a17; margin:0 0 8px; }
+.price .txt { font-size:26px; line-height:1.35; color:#4a3a2c; margin:0; }
+.card, .price { animation:rise 500ms ease-out both; animation-delay:calc(var(--i) * 150ms); }
+
+section{position:absolute;left:0;top:0;width:1920px;height:1080px}
+section:not(.active){display:none !important}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:rgba(15,9,3,.94);color:#f7f3ee;font:18px/1.5 Inter,Arial,sans-serif;padding:16px 24px;display:none}
+#notes.on{display:block}
+#hint{position:fixed;right:16px;bottom:12px;color:#7d6248;font:14px Inter,Arial,sans-serif;transition:opacity 1s}
+</style></head>
+<body>
+<div id="stage">
+<section id="nothosp" class="dark" data-transition="fade">
+<p class="eyebrow">Daentra · What’s next</p>
+<h1>Daentra shouldn’t focus on hospitals right now.</h1>
+<p class="why">Contracts take 6 months to 3 years, a competitor already sells an AI scribe, and integration is hard.</p>
+<div class="note" hidden>Daentra shouldn’t focus on hospitals right now. A hospital contract can take anywhere from six months to three years to close. A competitor already sells an AI scribe into hospitals. And plugging a new system into a hospital’s software is hard right now. Hospitals are still the goal. They’re just not the next step.</div>
+</section>
+
+<section id="racehorses" data-transition="fade">
+<p class="eyebrow">Where to go instead</p>
+<h1>Racehorses.</h1>
+<p class="why">The law already requires a record of every treatment. Nothing checks it.</p>
+<p class="label">What’s different</p>
+<div class="compare">
+<div class="card then" style="--i:1"><p class="tag">Dentist</p><p class="txt">The patient comes to the chair. The camera sits on the light.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card now" style="--i:2"><p class="tag">Racehorse</p><p class="txt">The vet goes to the horse. So Daentra builds a standing camera the vet carries, stall to stall.</p></div>
+</div>
+<p class="label">What it could charge</p>
+<div class="prices">
+<div class="price" style="--i:3"><p class="num">$7,900</p><p class="txt">per camera, the vet buys it. Under a third of one HISA fine.</p></div>
+<div class="price" style="--i:4"><p class="num">$10</p><p class="txt">per treatment. 1% to 5% of a $200 to $1,000 injection.</p></div>
+<div class="price" style="--i:5"><p class="num">$25,000</p><p class="txt">what one vet was fined for missing records, plus a 2-year ban.</p></div>
+</div>
+<div class="note" hidden>Go to racehorses instead. Federal Rule 2251 already makes every vet report every racehorse treatment within 24 hours, and nothing checks that record against what happened. Here’s what’s different from dental. In a dental office the patient comes to the chair, so the camera sits on the light. In racing the vet goes to the horse, barn to barn. So Daentra builds a standing camera the vet carries from stall to stall. What it could charge: 7,900 dollars per camera, which the vet buys, and 10 dollars per treatment on the owner’s vet bill. Here’s why that’s fair. One New York vet was fined 25,000 dollars and suspended for two years for failing to report more than 3,000 treatments, so the camera costs under a third of one fine. And one joint injection runs 200 to 1,000 dollars, so 10 dollars is 1 to 5 percent of the treatment. Nobody has agreed to pay this yet. The stakes support it, and the first pilot vet is the real test.</div>
+</section>
+
+<section id="built" data-transition="fade">
+<p class="eyebrow">How you reach them</p>
+<h2>We built you the outreach engine.</h2>
+<p class="sub">It’s in our submission. Load a list, and it drafts the first email to every buyer.</p>
+<iframe class="demo" title="Outreach engine demo" style="position:absolute; left:128px; top:344px; width:1664px; height:560px;border:0" srcdoc="
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:-apple-system,&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif}
+.win{height:100%;background:#0f0903;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .5s}
+.bar{height:60px;flex:none;background:#22180f;display:flex;align-items:center;gap:10px;padding:0 24px}
+.dot{width:14px;height:14px;border-radius:7px;background:#5a4a3c}
+.ttl{margin-left:16px;font:24px &quot;Courier New&quot;,monospace;color:#d9cfc0;white-space:pre}
+.cur{display:inline-block;width:12px;height:24px;background:#cc7c2c;vertical-align:-4px;margin-left:2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.main{flex:1;display:grid;grid-template-columns:1fr 660px;gap:32px;padding:28px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:18px;height:62px;padding:0 20px;border-radius:10px;background:#1a120b;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s,background .3s}
+.row.on{opacity:1;transform:none}
+.row.act{background:#33241a}
+.seg{width:160px;font-size:24px;font-weight:600;color:#cc7c2c}
+.org{flex:1;font-size:26px;color:#f7f3ee;white-space:nowrap;overflow:hidden}
+.st{width:200px;font-size:24px;color:#a8998a;text-align:right}
+.st.w{color:#cc7c2c}.st.d{color:#6fae5c;font-weight:600}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.cnt{font-size:24px;color:#a8998a}
+.btn{font-size:24px;font-weight:600;color:#0f0903;background:#5a4a3c;padding:10px 24px;border-radius:24px;transition:background .5s}
+.btn.go{background:#cc7c2c}
+.mail{background:#f7f3ee;border-radius:12px;padding:26px 30px;opacity:0;transition:opacity .3s}
+.mail.on{opacity:1}
+.to{font-size:24px;color:#7d6248}
+.sub{font-size:24px;font-weight:600;color:#0f0903;margin:6px 0 18px}
+.bd{font-size:24px;line-height:1.45;color:#4a3a2c}
+.bd .cur{background:#a35a17;height:22px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;win&quot; id=&quot;w&quot;&gt;
+&lt;div class=&quot;bar&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ttl&quot; id=&quot;cmd&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;main&quot;&gt;
+&lt;div&gt;&lt;div class=&quot;rows&quot; id=&quot;rows&quot;&gt;&lt;/div&gt;&lt;div class=&quot;foot&quot;&gt;&lt;span class=&quot;cnt&quot; id=&quot;cnt&quot;&gt;&lt;/span&gt;&lt;span class=&quot;btn&quot; id=&quot;btn&quot;&gt;Review drafts&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mail&quot; id=&quot;mail&quot;&gt;&lt;div class=&quot;to&quot; id=&quot;to&quot;&gt;&lt;/div&gt;&lt;div class=&quot;sub&quot; id=&quot;sb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bd&quot; id=&quot;bd&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+const CMD=&#x27;$ python3 outreach/draft.py leads.csv&#x27;;
+const L=[
+{s:&#x27;Clinic vet&#x27;,o:&#x27;Sample Equine Hospital&#x27;,b:&#x27;I was looking at Sample Equine Hospital. Could you put me in contact with whoever runs treatments? Daentra’s camera writes the treatment record and the HISA report while the vet works. Nobody presses anything. If this is worth a look, reach back out to me.&#x27;},
+{s:&#x27;Track vet&#x27;,o:&#x27;Sample Racetrack Vet Practice&#x27;,b:&#x27;Hi Dana, HISA Rule 2251 means every treatment gets reported within 24 hours. Daentra is building a standing camera you carry stall to stall, and it writes the record for you. If this is worth a look, reach back out to me.&#x27;},
+{s:&#x27;Owner&#x27;,o:&#x27;Sample Racing Stable&#x27;,b:&#x27;I was looking at Sample Racing Stable. Could you put me in contact with whoever handles the vet bills? Daentra shows exactly what each horse was given, itemized on the bill you already pay. If this is worth a look, reach back out to me.&#x27;},
+{s:&#x27;Trainer&#x27;,o:&#x27;Sample Training Barn&#x27;,b:&#x27;Hi Sam, picture a record nobody can argue with. If a horse tests positive, it shows exactly what was given and by whom. It protects the honest barns. If this is worth a look, reach back out to me.&#x27;},
+{s:&#x27;Insurer&#x27;,o:&#x27;Sample Equine Insurance&#x27;,b:&#x27;I was looking at Sample Equine Insurance. Could you put me in contact with your claims lead? Verified treatment records on insured horses mean fewer disputed claims. If this is worth a look, reach back out to me.&#x27;}];
+const $=i=&gt;document.getElementById(i);
+const sl=m=&gt;new Promise(r=&gt;setTimeout(r,m));
+function el(t,c,x){const e=document.createElement(t);e.className=c;if(x!=null)e.textContent=x;return e}
+async function type(n,t,ms){const c=el(&#x27;span&#x27;,&#x27;cur&#x27;);for(let i=0;i&lt;=t.length;i++){n.textContent=t.slice(0,i);n.appendChild(c);await sl(ms)}}
+function count(n){$(&#x27;cnt&#x27;).textContent=n+&#x27; of 5 drafts ready · 0 sent&#x27;}
+function build(){const R=$(&#x27;rows&#x27;);R.textContent=&#x27;&#x27;;return L.map(l=&gt;{const r=el(&#x27;div&#x27;,&#x27;row&#x27;);const s=el(&#x27;span&#x27;,&#x27;st&#x27;,&#x27;Queued&#x27;);r.append(el(&#x27;span&#x27;,&#x27;seg&#x27;,l.s),el(&#x27;span&#x27;,&#x27;org&#x27;,l.o),s);R.append(r);return{r,s}})}
+function show(l){$(&#x27;mail&#x27;).classList.add(&#x27;on&#x27;);$(&#x27;to&#x27;).textContent=&#x27;To: &#x27;+l.o;$(&#x27;sb&#x27;).textContent=&#x27;Subject: Treatment records for &#x27;+l.o}
+function done(){$(&#x27;cmd&#x27;).textContent=CMD;const R=build();R.forEach(x=&gt;{x.r.classList.add(&#x27;on&#x27;);x.s.className=&#x27;st d&#x27;;x.s.textContent=&#x27;✓ Draft ready&#x27;});show(L[0]);$(&#x27;bd&#x27;).textContent=L[0].b;count(5);$(&#x27;btn&#x27;).classList.add(&#x27;go&#x27;)}
+async function run(){
+const w=$(&#x27;w&#x27;);w.style.opacity=1;$(&#x27;mail&#x27;).classList.remove(&#x27;on&#x27;);$(&#x27;btn&#x27;).classList.remove(&#x27;go&#x27;);count(0);$(&#x27;cmd&#x27;).textContent=&#x27;&#x27;;const R=build();
+await sl(500);await type($(&#x27;cmd&#x27;),CMD,45);await sl(400);
+for(const x of R){x.r.classList.add(&#x27;on&#x27;);await sl(160)}
+for(let i=0;i&lt;L.length;i++){const{r,s}=R[i];r.classList.add(&#x27;act&#x27;);s.className=&#x27;st&#x27;;s.textContent=&#x27;Reading site…&#x27;;await sl(550);
+s.className=&#x27;st w&#x27;;s.textContent=&#x27;Writing…&#x27;;show(L[i]);await type($(&#x27;bd&#x27;),L[i].b,11);
+s.className=&#x27;st d&#x27;;s.textContent=&#x27;✓ Draft ready&#x27;;r.classList.remove(&#x27;act&#x27;);count(i+1);await sl(700)}
+$(&#x27;btn&#x27;).classList.add(&#x27;go&#x27;);await sl(3200);w.style.opacity=.15;await sl(600)}
+(async()=&gt;{done();await sl(2500);$(&#x27;w&#x27;).style.opacity=.15;await sl(600);for(;;)await run()})();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe>
+<p class="foot">What it looks like in use, with sample leads. The engine is in our submission: github.com/nradawg/daentra-hackathon</p>
+<div class="note" hidden>How do you reach them? We built you the outreach engine, and it’s in our submission. Load a list of vets, owners, trainers and insurers. It reads each one’s website, picks the right offer, and drafts the first email. It only drafts, so a person reads and sends every one. Daentra can run it today, start the conversations, and go from there.</div>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hint">Arrow keys or click to move · F full screen · N notes</div>
+<script>
+const S=[...document.querySelectorAll('#stage > section')], stage=document.getElementById('stage'), notes=document.getElementById('notes');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));
+ const s=S[i];s.querySelectorAll('*').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
+ s.querySelectorAll('iframe.demo').forEach(f=>{f.srcdoc=f.srcdoc});
+ const nt=s.querySelector('.note');notes.textContent=nt?nt.textContent:'';history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}});
+addEventListener('click',e=>{if(!notes.contains(e.target))show(i+1)});
+addEventListener('resize',fit);
+setTimeout(()=>document.getElementById('hint').style.opacity=0,4000);
+fit();show(i);
+</script>
+</body></html>

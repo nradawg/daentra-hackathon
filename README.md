@@ -38,6 +38,7 @@ The brief's example is Pentagon pizza orders predicting military strikes. We wan
 | Sat 12/5 morning | Live demo |
 
 ## What we submit Friday
+- The presentation: [app/presentation.html](app/presentation.html). Three slides, one file. Open it in a browser, arrow keys to move, F for full screen
 - Short memo: [MEMO.md](MEMO.md). The call, the proof, who pays, what Daentra builds, and who to reach
 - Outreach engine: [outreach/](outreach/). Drafts the first email to each buyer. Drafts only
 - This repo (made public before Friday)
