@@ -1,0 +1,6 @@
+# Only needed for the LLM path. `python draft.py leads.csv --offline` runs on plain Python.
+langchain-core
+langchain-community
+langchain-groq
+python-dotenv
+streamlit

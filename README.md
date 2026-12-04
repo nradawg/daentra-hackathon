@@ -2,6 +2,12 @@
 
 **Start with [TRACKER.md](TRACKER.md). It shows who owns what and what's due next.**
 
+## Run the demo
+- **1-minute video:** open `app/index.html?cut` (or press `C`). Five slides: hospitals are the goal but not the next step, racehorses are next, what the data shows, the live record, and the path from dentists to equine clinics to barns to hospitals. Notes timed to about 60 seconds.
+- Open `app/index.html` in Chrome. Arrow keys or a clicker move through it. `N` shows speaker notes, `P` opens a presenter window with a timer, `O` shows every slide, `R` resets the demo.
+- For the Speak button, serve it locally so Chrome allows the mic: `python3 -m http.server 8000 -d app`, then open http://localhost:8000.
+- Rebuild the numbers: put the two data.ny.gov CSVs (`ny_rulings.csv`, `ny_equine.csv`) and the Jockey Club New York PDF (`jc_newyork.pdf`) in `data/raw/`, then run `.venv/bin/python model/build.py`. Links are in `data/sources.csv`.
+
 ## The challenge
 Use public data to build a product that tells a hospital something about a population's health, or a model of a network of healthcare providers. Full text in [BRIEF.md](BRIEF.md).
 
@@ -32,7 +38,8 @@ The brief's example is Pentagon pizza orders predicting military strikes. We wan
 | Sat 12/5 morning | Live demo |
 
 ## What we submit Friday
-- Short memo: what we made, what data we used, the scope
+- Short memo: [MEMO.md](MEMO.md). The call, the proof, who pays, what Daentra builds, and who to reach
+- Outreach engine: [outreach/](outreach/). Drafts the first email to each buyer. Drafts only
 - This repo (made public before Friday)
 - A two minute Loom
 

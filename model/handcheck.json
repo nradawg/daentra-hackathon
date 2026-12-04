@@ -1,0 +1,8 @@
+{
+ "sampled": 100,
+ "correct": 95,
+ "precision": 0.95,
+ "misses": "5 were not horse medication: 2 human drug tests, 3 where 'needle' matched 'needlessly' or a horse name. The tagger was fixed to exclude these.",
+ "lasix_timing": 14,
+ "note": "Hand check of 100 randomly sampled drug-tagged trainer rulings (seed 42), read one by one on 2026-12-04. 14 of the 100 were a horse not getting its Lasix shot by the required time."
+}
