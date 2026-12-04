@@ -34,7 +34,7 @@ Offers and proof lines live in `offers.csv`. Edit that file, not the code.
 
 ## Who pays (our proposal)
 
-The vet carries the camera, so the vet buys it, starting at Daentra's dental price of $695. A small per treatment fee goes on the vet bill the owner already pays, like Daentra's $1 per dental visit. Later, insurers pay or give a discount, because a verified record lowers their risk. No horse prices are set yet.
+The vet carries the camera, so the vet buys it: $7,900 per camera. A $10 fee per treatment goes on the vet bill the owner already pays. Later, insurers pay or give a discount, because a verified record lowers their risk. Nobody has agreed to these prices yet. See `MEMO.md` for why they are fair.
 
 ## Where it came from
 
