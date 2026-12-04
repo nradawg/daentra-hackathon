@@ -30,9 +30,8 @@ def template_mail(lead, offer):
                   f"whoever runs treatments there?\n\nI run Daentra.")
     return (
         f"Subject: Treatment records for {org}\n\n"
-        f"{opener} We put a camera and a small computer on the treatment light in "
-        f"dental exam rooms, and it writes the record with nobody pressing anything. "
-        f"We are bringing the same box to horses.\n\n"
+        f"{opener} In dental offices our camera writes the record with nobody "
+        f"pressing anything. Now we are building one the vet carries to each horse.\n\n"
         f"{offer['offer']}\n\n"
         f"Why now: {offer['proof']}\n\n"
         f"Would you be open to {offer['ask']}?\n\n"

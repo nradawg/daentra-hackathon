@@ -6,17 +6,18 @@
 
 ## The call
 
-Keep selling to dentists. Go to racehorses next: the same Daentra box, on the treatment light in an equine clinic. Hospitals are the goal, but not the next step.
+Keep selling to dentists. Go to racehorses next, with Daentra's camera on a stand the vet carries stall to stall. Hospitals are the goal, but not the next step.
 
 Why not hospitals now:
 - **Time.** 35% of hospital executives say signing a contract for a new tool takes more than six months (Panda Health and Sage Growth Partners, 2022).
 - **Money.** The median hospital operating margin for 2025 was 1.3% (Kaufman Hall, December 2025). Every purchase is a budget fight.
 - **Competition.** 63% of hospitals on Epic already run an ambient AI tool, and Epic launched its own in February 2026 (AJMC, January 2026; STAT, February 2026).
+- **What we heard this week** (not yet sourced): hospital contracts can take 6 months to 3 years to close, and plugging a new system into hospital software is hard right now.
 
 Why racehorses:
 - **The law already requires the record.** HISA Rule 2251 makes every vet who treats a racehorse report it electronically within 24 hours, at the track and off it. Today that record is typed in after the fact, and nothing checks it against what happened in the room.
 - **The money is there.** HISA spends about $51M a year proving after the race what a horse was given. One insurer denied a $5M claim over a single injection (6th Cir. 2025).
-- **It is the box Daentra already sells.** Camera on the light, computer on the light arm, nobody presses anything. Dental codes become the HISA report.
+- **It builds on what Daentra already has.** The camera and the computer that write the dental record, with nobody pressing anything. Dental codes become the HISA report.
 
 ## Proof
 
@@ -32,6 +33,10 @@ Why racehorses:
 
 **What a horse owner said.** On December 4 Nick talked with a woman who owns and rides her own horses. Her words, close to exact: if there was a way for her to know all of that, she would be very interested. Her first question was who would pay for it. This is one short, informal conversation, not a buyer. No buyer has said yes yet.
 
+## What is different
+
+In dental, the patient comes to the chair, so the camera sits on the light. In racing, the vet goes to the horse, barn to barn. So Daentra builds a standing camera the vet carries, stall to stall.
+
 ## Who benefits
 
 - **Owners:** see what their horse was given, itemized on the bill, and protect an asset that can be worth millions.
@@ -42,37 +47,37 @@ Why racehorses:
 
 ## Who pays (our proposal)
 
-The vet buys the box: a one time install per treatment room, the way a dentist pays Daentra $695 per room. A small fee per treatment goes on the vet bill the owner already pays, the way dental visits cost $1 each. So the answer to the owner is: you would not buy the camera. Your vet would. You would see a small line on your bill, and you would get the record.
+The vet carries the camera, so the vet buys it, starting at Daentra's dental price of $695. A fee of $1 or more per treatment goes on the vet bill the owner already pays, the way dental visits cost $1 each. Vets already pay $99 a month for Coggo AI, a record tool with no camera. So the answer to the owner is: you would not buy the camera. Your vet would. You would see a small line on your bill, and you would get the record.
 
 Later, insurers pay or give a discount for horses with verified records, because the record lowers their risk. Horse pricing is not set. These numbers are Daentra's dental prices, used as the model.
 
 ## What Daentra has to build
 
-1. **Clinic room first, same box.** Teach it horse drug names, vial labels (drug and strength), syringe volume and injection site.
-2. **Tie each record to the horse,** by its microchip or registration, so the record follows the horse.
-3. **Send the report where it already goes.** Push the HISA report through HISA's link for vet software, the way EquiTrace and HVMS do, and print an itemized line for the owner's bill.
-4. **Run the rules before the race.** Check each treatment against HISA's withdrawal and stand down windows when the horse is entered.
-5. **Later, the barn.** A camera the vet wears, stall to stall, that works with no signal and holds up to dust. This is the one new piece of hardware.
+1. **A standing camera the vet carries.** The same camera and computer as dental, on a stand that sets up beside the horse, runs on a battery, works with no signal and holds up to barn dust. This is the one new piece of hardware.
+2. **Teach it horses.** Horse drug names, vial labels (drug and strength), syringe volume and injection site.
+3. **Tie each record to the horse,** by its microchip or registration, so the record follows the horse.
+4. **Send the report where it already goes.** Push the HISA report through HISA's link for vet software, the way EquiTrace and HVMS do, and print an itemized line for the owner's bill.
+5. **Run the rules before the race.** Check each treatment against HISA's withdrawal and stand down windows when the horse is entered.
 
 ## Who to reach, the offer, and the engine
 
 | Who | Offer | Where to find them |
 |---|---|---|
-| Equine clinic vets | One pilot room | AAEP convention, December 7 to 11 |
-| Racetrack vets | Design partner for the barn camera | NAARV, the racetrack vets' association |
+| Equine vets | A pilot camera to carry on their rounds | AAEP convention, December 7 to 11 |
+| Racetrack vets | First pilot cameras, stall to stall | NAARV, the racetrack vets' association |
 | Owners | Verified records on their horses | Through their vets, and sales like Keeneland |
 | Trainers | A record that protects honest barns | Through their vets |
-| Insurers | Fewer disputed claims | Direct, once a pilot room has data |
+| Insurers | Fewer disputed claims | Direct, once the pilot cameras have data |
 
 The outreach engine is in `outreach/`. We copied a popular open source cold email generator (codebasics, MIT license) and reworked it for these five buyers. It reads a lead's website, picks the right offer and writes a first email. It only drafts. A person reads and sends every email. Run it with `python3 outreach/draft.py outreach/leads.example.csv --offline`.
 
 ## The path to hospitals
 
-Dentists today. Equine clinics next. Then the barn. Then hospitals. The people who pay racehorse vet bills are wealthy: buyers spent a record $531.5M at one Keeneland sale in September 2025. Some own companies and sit on boards, and they know the people who run hospitals. That part is our bet. When hospitals start buying, Daentra walks in with revenue, proof and a warm intro.
+Dentists today. Racehorse vets next. Then hospitals. The people who pay racehorse vet bills are wealthy: buyers spent a record $531.5M at one Keeneland sale in September 2025. Some own companies and sit on boards, and they know the people who run hospitals. That part is our bet. When hospitals start buying, Daentra walks in with revenue, proof and a warm intro.
 
 ## What we built
 
-- A deck with a live demo of the clinic room record: `app/index.html` (`?cut` for the one minute version).
+- A deck with a live demo of the treatment record: `app/index.html` (`?cut` for the one minute version).
 - The New York model and its data: `model/` and `data/sources.csv`.
 - The outreach engine: `outreach/`.
 
