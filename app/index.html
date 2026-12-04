@@ -272,6 +272,41 @@ h1.xs{font-size:36px}
 .s-close .row span{display:block;margin-top:8px;font:400 15px/1.4 var(--sans);color:var(--ink-2)}
 .s-close .repo{margin-top:48px;font:400 15px var(--mono);color:var(--muted)}
 
+/* new flow: hospitals, horses, way in */
+.eb{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.tiles.hosp{margin-top:44px}
+.tiles.hosp .tile3{min-height:440px}
+.tiles.hosp .tile3 .fig{font-size:132px}
+.tiles.hosp .tile3 .body{margin-top:20px;font-size:21px}
+.tiles.hosp + .closer{margin-top:52px}
+.what{margin-top:40px;padding:26px 32px;border-left:2px solid var(--rust);background:var(--card);border-radius:0 6px 6px 0}
+.what p{font:400 25px/1.45 var(--serif);color:var(--ink);max-width:1240px}
+.what .eb{color:var(--rust-deep)}
+.why3.tight{margin-top:0}
+.why3.tight .card{min-height:312px;display:flex;flex-direction:column}
+.why3.tight h3{font-size:32px}
+.why3.tight p{flex:1;font-size:21px}
+.why3.tight .src{margin-top:16px}
+.path{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px}
+.stop{position:relative;padding:24px 40px 0 0;border-top:2px solid var(--line-2)}
+.stop::before{content:'';position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2)}
+.stop:first-child::before{background:var(--compare);border-color:var(--compare)}
+.stop.on{border-top-color:var(--rust)}
+.stop.on::before{background:var(--rust);border-color:var(--rust)}
+.stop.next{border-top-style:dashed}
+.stop b{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stop.on b{color:var(--rust-deep)}
+.stop h3{font:400 34px/1.15 var(--serif);color:var(--ink);margin-top:10px;letter-spacing:-.01em}
+.stop p{font:400 18px/1.5 var(--sans);color:var(--ink-2);margin-top:8px;max-width:380px}
+.rooms{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:40px}
+.room{padding:28px 32px 24px;display:flex;flex-direction:column}
+.room .fig{font-size:84px;color:var(--rust-deep)}
+.room p{font:400 18px/1.5 var(--sans);color:var(--ink-2);margin-top:14px}
+.room .src{margin-top:auto;padding-top:14px}
+.room .pill{align-self:flex-start}
+.room h3{font:400 25px/1.35 var(--serif);color:var(--ink);margin-top:16px}
+.rooms + .closer{margin-top:32px;font-size:26px}
+
 /* appendix */
 table.t{border-collapse:collapse;width:100%;font:400 14px var(--sans);font-variant-numeric:tabular-nums}
 table.t th{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 10px;border-bottom:1px solid var(--line-2)}
@@ -307,34 +342,58 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
     <div class="hash" id="titleHash"></div>
   </div>
   <div class="hint" id="hint"><kbd>&rarr;</kbd> next &nbsp;&nbsp; <kbd>N</kbd> notes &nbsp;&nbsp; <kbd>P</kbd> presenter view &nbsp;&nbsp; <kbd>O</kbd> all slides &nbsp;&nbsp; <kbd>F</kbd> full screen &nbsp;&nbsp; <kbd>C</kbd> 1-minute cut</div>
-  <aside class="notes">We took Daentra's exam room camera into a room where a federal rule already demands the record: the racehorse treatment bay.</aside>
+  <aside class="notes">Daentra's camera already writes the record in the dental room. We asked where it should go next, and why the obvious answer, hospitals, is the wrong first move.</aside>
 </section>
 
-<!-- 2 -->
-<section class="slide" data-cut="1" data-title="Racing runs on what people say happened">
-  <div class="kicker">The problem</div>
-  <h1>Racing runs on what people say happened.</h1>
-  <div class="two">
-    <div class="card case">
-      <div class="eyebrow">Aqueduct, April 2024</div>
-      <h3>A horse breaks down. The test finds a drug nobody wrote down.</h3>
-      <p class="body">Authorize, trained by Bill Mott, was euthanized after a race. Samples showed flunixin. It was not in the vet's declared treatments, and no vet had entered it in the HISA portal.</p>
-      <div class="src">Thoroughbred Daily News, July 30, 2024</div>
+<!-- A hospitals -->
+<section class="slide" data-cut="1" data-title="Don't start with hospitals">
+  <div class="kicker">Where not to start</div>
+  <h1>Don&rsquo;t start with hospitals.</h1>
+  <div class="tiles hosp">
+    <div class="card tile3">
+      <div class="eb">Time</div>
+      <div class="fig">35%</div>
+      <p class="body">of hospital executives say signing a contract for a new tool takes more than six months. Over half say more than three.</p>
+      <div class="src">Panda Health and Sage Growth Partners survey of 100 hospital executives, February 2022</div>
     </div>
-    <div class="card case">
-      <div class="eyebrow">Federal rule, in force today</div>
-      <h3>HISA Rule 2251 already requires the record.</h3>
-      <p class="body">Every vet who treats or examines a covered horse must report it electronically: through the HISA portal, the MedEnt app, or vet software integrated with HISA.</p>
-      <div class="src">HISA veterinary advisory on Rule 2251</div>
+    <div class="card tile3">
+      <div class="eb">Effort</div>
+      <div class="fig">1.3%</div>
+      <p class="body">median hospital operating margin for 2025. Every new purchase has to win a budget fight before it wins a room.</p>
+      <div class="src">Kaufman Hall National Hospital Flash Report, December 2025</div>
+    </div>
+    <div class="card tile3">
+      <div class="eb">Adoption</div>
+      <div class="fig">63%</div>
+      <p class="body">of hospitals on Epic already run an ambient AI tool, 1,744 of 2,784. Epic launched its own in February 2026.</p>
+      <div class="src">AJMC, January 2026 (hospitals as of June 2025); STAT, February 2026</div>
     </div>
   </div>
-  <p class="closer">The record is required. Nothing checks it against <em>what happened in the room.</em></p>
-  <aside class="notes">April 2024: a Bill Mott horse breaks down at Aqueduct and tests positive for flunixin. It wasn't in the vet's declared treatments or the HISA portal. Federal Rule 2251 already says every treatment must be reported electronically. Today that record is typed in after the fact, and nothing checks it.</aside>
-  <aside class="notes notes-cut">A Bill Mott horse broke down at Aqueduct with flunixin in its blood that no vet ever recorded. Federal Rule 2251 already requires that record. Nothing checks it.</aside>
+  <p class="closer">Hospitals will adopt. The question is <em>what Daentra does while it waits.</em></p>
+  <aside class="notes">Everyone's first idea for Daentra is hospitals. Don't start there. Time: 35% of hospital executives say just signing a contract takes more than six months. Effort: hospitals closed 2025 at a 1.3% median margin, so every purchase is a budget fight. Adoption: 63% of hospitals on Epic already run an ambient AI tool, and Epic launched its own in February. Hospitals will adopt. The question is what Daentra does while it waits.</aside>
+  <aside class="notes notes-cut">Everyone pitches hospitals. Don't start there. A contract alone can take six months, margins are about one percent, and most Epic hospitals already have an AI scribe.</aside>
 </section>
 
-<!-- cut: proof -->
-<section class="slide" data-only="cut" data-cut="1" data-title="Public records already point to it">
+<!-- B horses -->
+<section class="slide" data-cut="1" data-title="Start with racehorses">
+  <div class="kicker">Where to start</div>
+  <h1>Start with racehorses.</h1>
+  <div class="what">
+    <div class="eb">What</div>
+    <p>Daentra&rsquo;s camera in the treatment bay. The vet says the drug and dose, the camera reads the vial, and a sealed treatment record exists before the horse ever races.</p>
+  </div>
+  <div class="eb" style="margin-top:44px">Why</div>
+  <div class="why3 tight">
+    <div class="card"><h3>The law requires it</h3><p>Federal Rule 2251 makes vets report every treatment. In 2024 a Bill Mott horse broke down at Aqueduct with a drug no vet had recorded.</p><div class="src">HISA Rule 2251 advisory; Thoroughbred Daily News, July 30, 2024</div></div>
+    <div class="card"><h3>The money is there</h3><p>HISA spends about $51M a year proving after the race what was given. One insurer denied a $5M claim over a single injection.</p><div class="src">FTC order on HISA&rsquo;s 2026 budget; Cypress Creek Equine, 6th Cir. 2025</div></div>
+    <div class="card"><h3>Same box</h3><p>Same camera, same mic. Dental codes become the HISA treatment report, and payer rules become race entry rules.</p><div class="src">Daentra&rsquo;s product, output map changed</div></div>
+  </div>
+  <aside class="notes">Start with racehorses. What it is: Daentra's camera in the treatment bay. The vet says the drug, the camera reads the vial, and a sealed record exists before the horse races. Why: federal Rule 2251 already requires every treatment to be reported, and in 2024 a Bill Mott horse broke down with a drug nobody wrote down. HISA spends about 51 million dollars a year proving it after the race, and an insurer denied a 5 million dollar claim over one injection. And it's the same box: dental codes become the HISA report.</aside>
+  <aside class="notes notes-cut">Start with racehorses. Same Daentra box, in the treatment bay. A federal rule already requires every treatment to be recorded, and HISA spends 51 million a year proving it after the race.</aside>
+</section>
+
+<!-- C proof -->
+<section class="slide" data-cut="1" data-title="Public records already point to it">
   <div class="kicker">What we found</div>
   <h1>Public records already point to where horses die.</h1>
   <div class="proof2">
@@ -350,84 +409,13 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
     </div>
   </div>
   <aside class="notes">We joined New York's rulings and horse deaths, two files nobody joins. Trainers with an earlier drug ruling lose horses 2.55 times as often. On years it never saw, our model's top 10% caught 51.5% of deaths, versus 39% for the obvious baseline.</aside>
-</section>
-
-<!-- 3 -->
-<section class="slide" data-title="Everyone pays to argue about what happened">
-  <div class="kicker">What it costs</div>
-  <h1>Everyone pays to argue about what happened.</h1>
-  <div class="tiles">
-    <div class="card tile3">
-      <div class="fig">$51M</div>
-      <div class="label">A year, spent proving it after the race</div>
-      <p class="body">HISA's 2026 budget is $77.2M. 66.5% of it goes to anti-doping and medication control.</p>
-      <div class="src">FTC order approving the 2026 HISA budget; TDN</div>
-    </div>
-    <div class="card tile3">
-      <div class="fig">$45,838</div>
-      <div class="label">One trainer, one positive test</div>
-      <p class="body">Mike Lauer's family spent it over five months fighting a metformin positive. The case never reached a hearing, and he was still billed $13,700 for starting arbitration.</p>
-      <div class="src">Thoroughbred Daily News, January 30, 2024</div>
-    </div>
-    <div class="card tile3">
-      <div class="fig">$5M</div>
-      <div class="label">Claim denied over one injection</div>
-      <p class="body">An insurer refused to pay on the stallion Laoban because of what a vet injected. A federal appeals court sided with the insurer.</p>
-      <div class="src">Cypress Creek Equine v. North American Specialty, 6th Cir. 2025</div>
-    </div>
-  </div>
-  <aside class="notes">What not knowing costs. HISA spends about 51 million dollars a year on testing, proving after the race what happened before it. One trainer spent 45 thousand fighting a single positive. An insurer denied a 5 million dollar claim over one injection, and a federal appeals court upheld it.</aside>
-</section>
-
-<!-- 4 -->
-<section class="slide" data-title="Two public files nobody joins">
-  <div class="kicker">What we found</div>
-  <h1>Two public files nobody joins.</h1>
-  <div class="find">
-    <div>
-      <div class="files">
-        <div class="card file"><b>NY commission rulings</b><span id="nRulings"></span></div>
-        <div class="join"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 0v22M2 16l5 6 5-6" fill="none" stroke="#c4b09a" stroke-width="1.5"/></svg>joined by trainer name</div>
-        <div class="card file"><b>NY horse deaths and injuries</b><span id="nIncidents"></span></div>
-      </div>
-      <div class="fig" id="ratioFig"></div>
-      <p class="cap" id="ratioCap"></p>
-    </div>
-    <div>
-      <div class="chart-title">The gap holds at every activity level</div>
-      <div class="chart-sub">Share of trainer-years with a horse death, grouped by how many other rulings the trainer had</div>
-      <div class="legend"><span><i style="background:var(--rust)"></i>Earlier drug ruling</span><span><i style="background:var(--compare)"></i>No drug ruling</span></div>
-      <div id="chartStrata"></div>
-    </div>
-  </div>
-  <p class="footnote" id="fn4"></p>
-  <aside class="notes">We joined two New York public files nobody looks at together: 40 thousand commission rulings and 5,500 horse deaths and injuries. Trainers with an earlier drug ruling had a horse die the next year 2.55 times as often. And it holds when you compare trainers with the same number of other rulings.</aside>
-</section>
-
-<!-- 5 -->
-<section class="slide" data-title="Public records flag where horses die next">
-  <div class="kicker">The model</div>
-  <h1>Public records flag where horses die next.</h1>
-  <div class="model">
-    <div>
-      <div class="fig" id="topFig"></div>
-      <p class="cap" id="topCap"></p>
-      <dl class="kv" id="modelKv"></dl>
-    </div>
-    <div>
-      <div class="chart-title">Share of 2023 to 2025 deaths caught by the top 10% flagged</div>
-      <div class="chart-sub">Held-out test years. Whiskers are 95% intervals from resampling trainers.</div>
-      <div id="chartModel" style="margin-top:22px"></div>
-      <div class="honest">Honest part: drug rulings add little once the full record is in. Treatments themselves are not public, so no model can see them. That is the gap a camera in the treatment bay fills.</div>
-    </div>
-  </div>
-  <aside class="notes">Then we trained a model that only sees records from before each year. On 2023 to 2025, held out, the top 10% it flagged held 51.5% of deaths, against 39% for the obvious baseline, last year's deaths. Honest part: drug rulings add little once the full record is in, because treatments aren't public. That's the gap a camera fills.</aside>
+  <aside class="notes notes-cut">We joined New York's rulings to its horse deaths. Trainers with a drug ruling lose horses 2.55 times as often, and our model's top ten percent caught half the deaths on years it never saw.</aside>
 </section>
 
 <!-- 6 demo record -->
 <section class="slide" data-cut="1" data-title="The camera writes the record" data-steps="5" id="sRecord">
   <div class="demo-head">
-    <div><div class="kicker">Live demo &middot; 1 of 2</div><h1 class="sm">The camera writes the record.</h1></div>
+    <div><div class="kicker">Live demo</div><h1 class="sm">The camera writes the record.</h1></div>
     <div class="stepline" id="recStep"></div>
   </div>
   <div class="demo">
@@ -479,26 +467,13 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
     </div>
   </div>
   <aside class="notes">Press right arrow to run each step. The vet says the drug, dose and route out loud. The camera reads the vial label and watches the injection. Fields that are both heard and seen are verified. The vet signs, and the record is sealed with a hash. Change the dose afterward and the hash breaks, and the original is kept. Live option: type or say a different drug, like "bute, 2 grams, IV, left jugular", and watch it flag the mismatch against the label.</aside>
-  <aside class="notes notes-cut">So we put Daentra's camera in the treatment bay. The vet says the dose, the camera reads the vial, and what matches is verified. The vet signs, it's sealed, and any edit breaks the seal. (Press right arrow on each sentence.)</aside>
-</section>
-
-<!-- cut: close -->
-<section class="slide" data-only="cut" data-cut="1" data-title="Same box. New room.">
-  <div class="kicker">Why Daentra, why now</div>
-  <h1>Same box. New room. The buyer already requires the record.</h1>
-  <div class="why3">
-    <div class="card"><h3>Same box</h3><p>Daentra's camera and mic on a stand in the bay. The output switches from dental codes to the HISA treatment report.</p></div>
-    <div class="card"><h3>$51M a year</h3><p>What HISA spends on anti-doping and medication control, proving after the race what was given.</p></div>
-    <div class="card"><h3>One bay</h3><p>Week one: one treatment bay, one vet, who signs every record before anything is filed.</p></div>
-  </div>
-  <p class="closer">&ldquo;We say what happened. We do not guess.&rdquo; <em>Daentra</em></p>
-  <aside class="notes">Same box, new room. HISA spends 51 million dollars a year proving this after the race. We prove it in the room.</aside>
+  <aside class="notes notes-cut">The vet says the dose, the camera reads the vial, it's sealed, and any edit breaks the seal. (Press right arrow on each sentence.)</aside>
 </section>
 
 <!-- 7 demo check -->
 <section class="slide" data-title="Rules run before the race" data-steps="2" id="sCheck">
   <div class="demo-head">
-    <div><div class="kicker">Live demo &middot; 2 of 2</div><h1 class="sm">Rules run on the record before the race.</h1></div>
+    <div><div class="kicker">Live demo &middot; continued</div><h1 class="sm">Rules run on the record before the race.</h1></div>
     <div class="stepline" id="chkStep"></div>
   </div>
   <div class="check">
@@ -525,56 +500,30 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
   <aside class="notes">Because the record exists at the moment of treatment, the rules can run before the race, not after a positive test. This horse is entered tomorrow, inside an example 48 hour window, so it is not cleared. Right side: our model tells HISA which barns to look at first. It is a priority list for review, not a verdict, and names are withheld.</aside>
 </section>
 
-<!-- 8 same box -->
-<section class="slide" data-title="Same box. New room.">
-  <div class="kicker">Why Daentra</div>
-  <h1>Same box. New room.</h1>
-  <div class="map">
-    <div class="hd"></div><div class="hd">In the dental room today</div><div class="hd"></div><div class="hd r">In the treatment bay</div>
-    <div class="c k">Where it sits</div><div class="c">Clamped to the exam light</div><div class="c arrow">&rarr;</div><div class="c r">On a portable stand in the bay</div>
-    <div class="c k">What it hears</div><div class="c">The dentist naming teeth and procedures</div><div class="c arrow">&rarr;</div><div class="c r">The vet naming drug, dose and route</div>
-    <div class="c k">What it sees</div><div class="c">Instruments and work in the mouth</div><div class="c arrow">&rarr;</div><div class="c r">The vial label, the syringe, the injection</div>
-    <div class="c k">What it writes</div><div class="c">CDT codes and a claim-ready note</div><div class="c arrow">&rarr;</div><div class="c r">A HISA Rule 2251 treatment report</div>
-    <div class="c k">Where it goes</div><div class="c">The chart, over FHIR</div><div class="c arrow">&rarr;</div><div class="c r">HISA's database, as integrated vet software</div>
-    <div class="c k">Rules layer</div><div class="c">Payer coverage rules at checkout</div><div class="c arrow">&rarr;</div><div class="c r">Stand-down rules before race entry</div>
-    <div class="c k">Proof</div><div class="c">Every code points to its evidence</div><div class="c arrow">&rarr;</div><div class="c r">Every field points to its evidence</div>
+<!-- E way in -->
+<section class="slide" data-cut="1" data-title="The barn is the way into the hospital">
+  <div class="kicker">Why horses first</div>
+  <h1>The barn is the way into the hospital.</h1>
+  <div class="path">
+    <div class="stop"><b>Today</b><h3>Dentists</h3><p>Keep selling. That revenue never stops.</p></div>
+    <div class="stop on"><b>This year</b><h3>Racehorse bays</h3><p>Revenue and proof from a buyer the law already requires.</p></div>
+    <div class="stop next"><b>Next</b><h3>Hospitals</h3><p>Walk in with revenue, proof and a warm intro.</p></div>
   </div>
-  <p class="after">What changes is the output map and the rules file. The camera, the mic and the box stay the same.</p>
-  <aside class="notes">This is Daentra's product, unchanged. Same camera, same mic, same box. The output map goes from dental codes to the HISA report, and the payer rules layer becomes the stand-down rules. Rule 2251 already accepts records from integrated vet software, so there's a door in.</aside>
-</section>
-
-<!-- 9 buyers -->
-<section class="slide" data-title="The buyer already mandates this record">
-  <div class="kicker">Who pays</div>
-  <h1>The buyer already mandates this record.</h1>
-  <div class="buyers">
-    <div class="card buyer"><div class="role">Buyer</div><h3>HISA</h3><p class="body">Requires every treatment to be reported, then spends to prove it later with tests. A verified record at the moment of treatment is the thing it already asks vets for.</p><div class="num">About $51M a year on anti-doping and medication</div></div>
-    <div class="card buyer"><div class="role">Pays this week</div><h3>Mortality insurers</h3><p class="body">Pay or deny on what was given. A sealed record settles the question before it reaches a court.</p><div class="num">Laoban: $5M turned on one injection</div></div>
-    <div class="card buyer"><div class="role">Wants it for defense</div><h3>Trainers</h3><p class="body">Today they pay to prove a negative. A record of every treatment, heard and seen, is their best evidence.</p><div class="num">Lauer: $45,838 over five months</div></div>
+  <div class="rooms">
+    <div class="card room">
+      <div class="fig">$531.5M</div>
+      <p>spent on yearlings at one Keeneland sale in September 2025, a record. The average horse went for $175,807, to buyers from 33 countries.</p>
+      <div class="src">Keeneland; Thoroughbred Daily News, September 2025</div>
+    </div>
+    <div class="card room">
+      <span class="pill rust">Our bet</span>
+      <h3>The people in that sale ring own companies, sit on boards and golf with the people who run hospitals.</h3>
+      <p>Every barn Daentra serves puts it in a room with them. When hospitals are ready to buy, the intro is warm.</p>
+    </div>
   </div>
-  <div class="card week">
-    <div class="wk">Week one</div>
-    <div class="st"><b>Hardware</b>One Daentra unit on a portable stand</div>
-    <div class="st"><b>Room</b>One treatment bay, one vet</div>
-    <div class="st"><b>Output</b>Dental codes switched to the HISA report</div>
-    <div class="st"><b>Check</b>The vet signs before anything is filed</div>
-  </div>
-  <aside class="notes">HISA mandates the record and pays for proof after the fact. Insurers pay or deny on what was given. Trainers pay to prove a negative. Week one is small: one unit, one treatment bay, one vet, and the vet signs before anything is filed.</aside>
-</section>
-
-<!-- 10 limits -->
-<section class="slide" data-title="Where this falls short">
-  <div class="kicker">What this is not</div>
-  <h1>Where this falls short.</h1>
-  <div class="limits">
-    <div class="lim"><h4>One state</h4><p>New York's public files only. Other states publish less.</p></div>
-    <div class="lim"><h4>No starts per trainer</h4><p>Public data has no per-trainer start counts, so we compared trainers with the same number of other rulings instead.</p></div>
-    <div class="lim"><h4>Keyword tags</h4><p>Drug rulings are tagged by keywords. We read 100 at random: 95 were right, and we fixed the tagger for the 5 that were not.</p></div>
-    <div class="lim"><h4>Drug rulings alone add little</h4><p>In the full model, the whole public record carries the signal. Treatment data would be new information, and we have not tested it.</p></div>
-    <div class="lim"><h4>A priority list, not a verdict</h4><p>Most flagged trainers had no death in a given year. Trainer names are withheld and replaced with codes.</p></div>
-    <div class="lim"><h4>The demo is staged</h4><p>The camera frame and label reads are scripted. The spoken-word parsing, the rule check and the sealing run live.</p></div>
-  </div>
-  <aside class="notes">What this is not: one state, no per-trainer start counts, keyword tags we hand-checked at 95 out of 100, and a score that's a list for review, not a verdict. In the demo the camera reads are staged; the parsing, rule check and hash run live.</aside>
+  <p class="closer">When hospitals start buying, Daentra <em>already has the revenue, the proof and the intro.</em></p>
+  <aside class="notes">Here's the real play. Racehorse owners are wealthy: buyers spent a record 531 million dollars at one Keeneland sale last year. Some own hospitals, and more golf with the people who run them. That part is our bet. So when hospitals start buying, Daentra hasn't been waiting around. It walks in with revenue, proof and a warm intro, and it never stopped selling to dentists.</aside>
+  <aside class="notes notes-cut">Here's the real play. Racehorse buyers own companies and golf with the people who run hospitals. When hospitals adopt, Daentra walks in with revenue, proof and a warm intro, and it never stopped selling to dentists.</aside>
 </section>
 
 <!-- 11 close -->
@@ -591,7 +540,153 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
 </section>
 
 <!-- A1 -->
-<section class="slide" data-title="Appendix: deaths per 1,000 starts" data-apx="A1">
+<section class="slide" data-title="Appendix: Rule 2251 and the Mott case" data-apx="A1">
+  <div class="kicker">Appendix &middot; The problem</div>
+  <h1>Racing runs on what people say happened.</h1>
+  <div class="two">
+    <div class="card case">
+      <div class="eyebrow">Aqueduct, April 2024</div>
+      <h3>A horse breaks down. The test finds a drug nobody wrote down.</h3>
+      <p class="body">Authorize, trained by Bill Mott, was euthanized after a race. Samples showed flunixin. It was not in the vet's declared treatments, and no vet had entered it in the HISA portal.</p>
+      <div class="src">Thoroughbred Daily News, July 30, 2024</div>
+    </div>
+    <div class="card case">
+      <div class="eyebrow">Federal rule, in force today</div>
+      <h3>HISA Rule 2251 already requires the record.</h3>
+      <p class="body">Every vet who treats or examines a covered horse must report it electronically: through the HISA portal, the MedEnt app, or vet software integrated with HISA.</p>
+      <div class="src">HISA veterinary advisory on Rule 2251</div>
+    </div>
+  </div>
+  <p class="closer">The record is required. Nothing checks it against <em>what happened in the room.</em></p>
+  <aside class="notes">April 2024: a Bill Mott horse breaks down at Aqueduct and tests positive for flunixin. It wasn't in the vet's declared treatments or the HISA portal. Federal Rule 2251 already says every treatment must be reported electronically. Today that record is typed in after the fact, and nothing checks it.</aside>
+</section>
+
+<!-- A2 -->
+<section class="slide" data-title="Appendix: what it costs" data-apx="A2">
+  <div class="kicker">Appendix &middot; What it costs</div>
+  <h1>Everyone pays to argue about what happened.</h1>
+  <div class="tiles">
+    <div class="card tile3">
+      <div class="fig">$51M</div>
+      <div class="label">A year, spent proving it after the race</div>
+      <p class="body">HISA's 2026 budget is $77.2M. 66.5% of it goes to anti-doping and medication control.</p>
+      <div class="src">FTC order approving the 2026 HISA budget; TDN</div>
+    </div>
+    <div class="card tile3">
+      <div class="fig">$45,838</div>
+      <div class="label">One trainer, one positive test</div>
+      <p class="body">Mike Lauer's family spent it over five months fighting a metformin positive. The case never reached a hearing, and he was still billed $13,700 for starting arbitration.</p>
+      <div class="src">Thoroughbred Daily News, January 30, 2024</div>
+    </div>
+    <div class="card tile3">
+      <div class="fig">$5M</div>
+      <div class="label">Claim denied over one injection</div>
+      <p class="body">An insurer refused to pay on the stallion Laoban because of what a vet injected. A federal appeals court sided with the insurer.</p>
+      <div class="src">Cypress Creek Equine v. North American Specialty, 6th Cir. 2025</div>
+    </div>
+  </div>
+  <aside class="notes">What not knowing costs. HISA spends about 51 million dollars a year on testing, proving after the race what happened before it. One trainer spent 45 thousand fighting a single positive. An insurer denied a 5 million dollar claim over one injection, and a federal appeals court upheld it.</aside>
+</section>
+
+<!-- A3 -->
+<section class="slide" data-title="Appendix: two public files nobody joins" data-apx="A3">
+  <div class="kicker">Appendix &middot; What we found</div>
+  <h1>Two public files nobody joins.</h1>
+  <div class="find">
+    <div>
+      <div class="files">
+        <div class="card file"><b>NY commission rulings</b><span id="nRulings"></span></div>
+        <div class="join"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 0v22M2 16l5 6 5-6" fill="none" stroke="#c4b09a" stroke-width="1.5"/></svg>joined by trainer name</div>
+        <div class="card file"><b>NY horse deaths and injuries</b><span id="nIncidents"></span></div>
+      </div>
+      <div class="fig" id="ratioFig"></div>
+      <p class="cap" id="ratioCap"></p>
+    </div>
+    <div>
+      <div class="chart-title">The gap holds at every activity level</div>
+      <div class="chart-sub">Share of trainer-years with a horse death, grouped by how many other rulings the trainer had</div>
+      <div class="legend"><span><i style="background:var(--rust)"></i>Earlier drug ruling</span><span><i style="background:var(--compare)"></i>No drug ruling</span></div>
+      <div id="chartStrata"></div>
+    </div>
+  </div>
+  <p class="footnote" id="fn4"></p>
+  <aside class="notes">We joined two New York public files nobody looks at together: 40 thousand commission rulings and 5,500 horse deaths and injuries. Trainers with an earlier drug ruling had a horse die the next year 2.55 times as often. And it holds when you compare trainers with the same number of other rulings.</aside>
+</section>
+
+<!-- A4 -->
+<section class="slide" data-title="Appendix: the model" data-apx="A4">
+  <div class="kicker">Appendix &middot; The model</div>
+  <h1>Public records flag where horses die next.</h1>
+  <div class="model">
+    <div>
+      <div class="fig" id="topFig"></div>
+      <p class="cap" id="topCap"></p>
+      <dl class="kv" id="modelKv"></dl>
+    </div>
+    <div>
+      <div class="chart-title">Share of 2023 to 2025 deaths caught by the top 10% flagged</div>
+      <div class="chart-sub">Held-out test years. Whiskers are 95% intervals from resampling trainers.</div>
+      <div id="chartModel" style="margin-top:22px"></div>
+      <div class="honest">Honest part: drug rulings add little once the full record is in. Treatments themselves are not public, so no model can see them. That is the gap a camera in the treatment bay fills.</div>
+    </div>
+  </div>
+  <aside class="notes">Then we trained a model that only sees records from before each year. On 2023 to 2025, held out, the top 10% it flagged held 51.5% of deaths, against 39% for the obvious baseline, last year's deaths. Honest part: drug rulings add little once the full record is in, because treatments aren't public. That's the gap a camera fills.</aside>
+</section>
+
+<!-- A5 -->
+<section class="slide" data-title="Appendix: same box, new room" data-apx="A5">
+  <div class="kicker">Appendix &middot; Why Daentra</div>
+  <h1>Same box. New room.</h1>
+  <div class="map">
+    <div class="hd"></div><div class="hd">In the dental room today</div><div class="hd"></div><div class="hd r">In the treatment bay</div>
+    <div class="c k">Where it sits</div><div class="c">Clamped to the exam light</div><div class="c arrow">&rarr;</div><div class="c r">On a portable stand in the bay</div>
+    <div class="c k">What it hears</div><div class="c">The dentist naming teeth and procedures</div><div class="c arrow">&rarr;</div><div class="c r">The vet naming drug, dose and route</div>
+    <div class="c k">What it sees</div><div class="c">Instruments and work in the mouth</div><div class="c arrow">&rarr;</div><div class="c r">The vial label, the syringe, the injection</div>
+    <div class="c k">What it writes</div><div class="c">CDT codes and a claim-ready note</div><div class="c arrow">&rarr;</div><div class="c r">A HISA Rule 2251 treatment report</div>
+    <div class="c k">Where it goes</div><div class="c">The chart, over FHIR</div><div class="c arrow">&rarr;</div><div class="c r">HISA's database, as integrated vet software</div>
+    <div class="c k">Rules layer</div><div class="c">Payer coverage rules at checkout</div><div class="c arrow">&rarr;</div><div class="c r">Stand-down rules before race entry</div>
+    <div class="c k">Proof</div><div class="c">Every code points to its evidence</div><div class="c arrow">&rarr;</div><div class="c r">Every field points to its evidence</div>
+  </div>
+  <p class="after">What changes is the output map and the rules file. The camera, the mic and the box stay the same.</p>
+  <aside class="notes">This is Daentra's product, unchanged. Same camera, same mic, same box. The output map goes from dental codes to the HISA report, and the payer rules layer becomes the stand-down rules. Rule 2251 already accepts records from integrated vet software, so there's a door in.</aside>
+</section>
+
+<!-- A6 -->
+<section class="slide" data-title="Appendix: who pays and week one" data-apx="A6">
+  <div class="kicker">Appendix &middot; Who pays</div>
+  <h1>The buyer already mandates this record.</h1>
+  <div class="buyers">
+    <div class="card buyer"><div class="role">Buyer</div><h3>HISA</h3><p class="body">Requires every treatment to be reported, then spends to prove it later with tests. A verified record at the moment of treatment is the thing it already asks vets for.</p><div class="num">About $51M a year on anti-doping and medication</div></div>
+    <div class="card buyer"><div class="role">Pays this week</div><h3>Mortality insurers</h3><p class="body">Pay or deny on what was given. A sealed record settles the question before it reaches a court.</p><div class="num">Laoban: $5M turned on one injection</div></div>
+    <div class="card buyer"><div class="role">Wants it for defense</div><h3>Trainers</h3><p class="body">Today they pay to prove a negative. A record of every treatment, heard and seen, is their best evidence.</p><div class="num">Lauer: $45,838 over five months</div></div>
+  </div>
+  <div class="card week">
+    <div class="wk">Week one</div>
+    <div class="st"><b>Hardware</b>One Daentra unit on a portable stand</div>
+    <div class="st"><b>Room</b>One treatment bay, one vet</div>
+    <div class="st"><b>Output</b>Dental codes switched to the HISA report</div>
+    <div class="st"><b>Check</b>The vet signs before anything is filed</div>
+  </div>
+  <aside class="notes">HISA mandates the record and pays for proof after the fact. Insurers pay or deny on what was given. Trainers pay to prove a negative. Week one is small: one unit, one treatment bay, one vet, and the vet signs before anything is filed.</aside>
+</section>
+
+<!-- A7 -->
+<section class="slide" data-title="Appendix: where this falls short" data-apx="A7">
+  <div class="kicker">Appendix &middot; What this is not</div>
+  <h1>Where this falls short.</h1>
+  <div class="limits">
+    <div class="lim"><h4>One state</h4><p>New York's public files only. Other states publish less.</p></div>
+    <div class="lim"><h4>No starts per trainer</h4><p>Public data has no per-trainer start counts, so we compared trainers with the same number of other rulings instead.</p></div>
+    <div class="lim"><h4>Keyword tags</h4><p>Drug rulings are tagged by keywords. We read 100 at random: 95 were right, and we fixed the tagger for the 5 that were not.</p></div>
+    <div class="lim"><h4>Drug rulings alone add little</h4><p>In the full model, the whole public record carries the signal. Treatment data would be new information, and we have not tested it.</p></div>
+    <div class="lim"><h4>A priority list, not a verdict</h4><p>Most flagged trainers had no death in a given year. Trainer names are withheld and replaced with codes.</p></div>
+    <div class="lim"><h4>The demo is staged</h4><p>The camera frame and label reads are scripted. The spoken-word parsing, the rule check and the sealing run live.</p></div>
+  </div>
+  <aside class="notes">What this is not: one state, no per-trainer start counts, keyword tags we hand-checked at 95 out of 100, and a score that's a list for review, not a verdict. In the demo the camera reads are staged; the parsing, rule check and hash run live.</aside>
+</section>
+
+<!-- A8 -->
+<section class="slide" data-title="Appendix: deaths per 1,000 starts" data-apx="A8">
   <div class="kicker">Appendix</div>
   <h1 class="xs">New York racing deaths per 1,000 starts</h1>
   <p class="lede" style="font-size:17px;margin-top:10px">Thoroughbred racing deaths from the state file, divided by Jockey Club starts. This is the statewide denominator the trainer files lack.</p>
@@ -599,8 +694,8 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
   <aside class="notes">Backup: statewide deaths per 1,000 starts, 2009 to 2025, using Jockey Club start counts as the denominator.</aside>
 </section>
 
-<!-- A2 -->
-<section class="slide" data-title="Appendix: 2025 priority list and ablation" data-apx="A2">
+<!-- A9 -->
+<section class="slide" data-title="Appendix: 2025 priority list and ablation" data-apx="A9">
   <div class="kicker">Appendix</div>
   <h1 class="xs">2025 priority list, names withheld</h1>
   <div class="apx">
@@ -616,8 +711,8 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
   <aside class="notes">Backup: the anonymized 2025 list and the ablation. The full record without drug rulings does as well as the full model.</aside>
 </section>
 
-<!-- A3 -->
-<section class="slide" data-title="Appendix: sources" data-apx="A3">
+<!-- A10 -->
+<section class="slide" data-title="Appendix: sources" data-apx="A10">
   <div class="kicker">Appendix</div>
   <h1 class="xs">Sources</h1>
   <ul class="sources">
@@ -630,6 +725,11 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
     <li>New York State Gaming Commission rulings, open data<span>data.ny.gov dataset igam-2tkj</span></li>
     <li>New York equine death and breakdown incidents, open data<span>data.ny.gov dataset q6ts-kwhk</span></li>
     <li>The Jockey Club Fact Book, New York racing statistics (starts)<span>jockeyclub.com</span></li>
+    <li>Hospital executives on digital health purchasing (Panda Health and Sage Growth Partners survey), HC Innovation Group, February 2022<span>hcinnovationgroup.com/clinical-it/digital-health-innovation/news/21265559</span></li>
+    <li>Kaufman Hall National Hospital Flash Report, December 2025 metrics<span>kaufmanhall.com/sites/default/files/2026-02/KH-NHFR_Report_December2025_Metrics.pdf</span></li>
+    <li>Ambient AI tool adoption in US hospitals, AJMC, January 27, 2026<span>ajmc.com/view/ambient-ai-tool-adoption-in-us-hospitals-and-associated-factors</span></li>
+    <li>Epic launches AI Charting, STAT, February 4, 2026<span>statnews.com/2026/02/04/epic-ai-charting-ambient-scribe-abridge-microsoft</span></li>
+    <li>Record Keeneland September yearling sale, Thoroughbred Daily News, September 2025<span>thoroughbreddailynews.com/an-incredible-sale-record-smashing-keeneland-september-sale-concludes</span></li>
     <li>Daentra, product and values<span>daentra.com</span></li>
   </ul>
   <aside class="notes">Sources for every number in the deck.</aside>
