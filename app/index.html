@@ -110,6 +110,17 @@ h1.xs{font-size:36px}
 .closer{margin-top:60px;font:italic 400 30px/1.4 var(--serif);color:var(--ink-2);max-width:1100px}
 .closer em{font-style:normal;color:var(--rust-deep)}
 
+/* cut-only slides (1-minute video) */
+.proof2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pf{padding:36px 40px 32px;min-height:430px;display:flex;flex-direction:column}
+.pf .fig{font-size:150px;color:var(--rust-deep)}
+.pf p{font:400 21px/1.5 var(--sans);color:var(--ink-2);margin-top:22px;max-width:560px}
+.pf .src{margin-top:auto;padding-top:16px}
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.why3 .card{padding:34px 34px 30px;min-height:300px}
+.why3 h3{font:400 40px/1.1 var(--serif);letter-spacing:-.015em;color:var(--rust-deep)}
+.why3 p{font:400 20px/1.5 var(--sans);color:var(--ink-2);margin-top:18px}
+
 /* 3 money */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
 .tile3{padding:34px 32px 28px;display:flex;flex-direction:column;min-height:440px}
@@ -295,12 +306,12 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
     </div>
     <div class="hash" id="titleHash"></div>
   </div>
-  <div class="hint" id="hint"><kbd>&rarr;</kbd> next &nbsp;&nbsp; <kbd>N</kbd> notes &nbsp;&nbsp; <kbd>P</kbd> presenter view &nbsp;&nbsp; <kbd>O</kbd> all slides &nbsp;&nbsp; <kbd>F</kbd> full screen</div>
+  <div class="hint" id="hint"><kbd>&rarr;</kbd> next &nbsp;&nbsp; <kbd>N</kbd> notes &nbsp;&nbsp; <kbd>P</kbd> presenter view &nbsp;&nbsp; <kbd>O</kbd> all slides &nbsp;&nbsp; <kbd>F</kbd> full screen &nbsp;&nbsp; <kbd>C</kbd> 1-minute cut</div>
   <aside class="notes">We took Daentra's exam room camera into a room where a federal rule already demands the record: the racehorse treatment bay.</aside>
 </section>
 
 <!-- 2 -->
-<section class="slide" data-title="Racing runs on what people say happened">
+<section class="slide" data-cut="1" data-title="Racing runs on what people say happened">
   <div class="kicker">The problem</div>
   <h1>Racing runs on what people say happened.</h1>
   <div class="two">
@@ -319,6 +330,26 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
   </div>
   <p class="closer">The record is required. Nothing checks it against <em>what happened in the room.</em></p>
   <aside class="notes">April 2024: a Bill Mott horse breaks down at Aqueduct and tests positive for flunixin. It wasn't in the vet's declared treatments or the HISA portal. Federal Rule 2251 already says every treatment must be reported electronically. Today that record is typed in after the fact, and nothing checks it.</aside>
+  <aside class="notes notes-cut">A Bill Mott horse broke down at Aqueduct with flunixin in its blood that no vet ever recorded. Federal Rule 2251 already requires that record. Nothing checks it.</aside>
+</section>
+
+<!-- cut: proof -->
+<section class="slide" data-only="cut" data-cut="1" data-title="Public records already point to it">
+  <div class="kicker">What we found</div>
+  <h1>Public records already point to where horses die.</h1>
+  <div class="proof2">
+    <div class="card pf">
+      <div class="fig" id="pfRatio"></div>
+      <p id="pfRatioCap"></p>
+      <div class="src" id="pfRatioSrc"></div>
+    </div>
+    <div class="card pf">
+      <div class="fig" id="pfTop"></div>
+      <p id="pfTopCap"></p>
+      <div class="src">Logistic model. Trained 2011 to 2020, tested once on 2023 to 2025. Only records dated before each year.</div>
+    </div>
+  </div>
+  <aside class="notes">We joined New York's rulings and horse deaths, two files nobody joins. Trainers with an earlier drug ruling lose horses 2.55 times as often. On years it never saw, our model's top 10% caught 51.5% of deaths, versus 39% for the obvious baseline.</aside>
 </section>
 
 <!-- 3 -->
@@ -394,7 +425,7 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
 </section>
 
 <!-- 6 demo record -->
-<section class="slide" data-title="The camera writes the record" data-steps="5" id="sRecord">
+<section class="slide" data-cut="1" data-title="The camera writes the record" data-steps="5" id="sRecord">
   <div class="demo-head">
     <div><div class="kicker">Live demo &middot; 1 of 2</div><h1 class="sm">The camera writes the record.</h1></div>
     <div class="stepline" id="recStep"></div>
@@ -448,6 +479,20 @@ table.t td.id{font-family:var(--mono);color:var(--ink)}
     </div>
   </div>
   <aside class="notes">Press right arrow to run each step. The vet says the drug, dose and route out loud. The camera reads the vial label and watches the injection. Fields that are both heard and seen are verified. The vet signs, and the record is sealed with a hash. Change the dose afterward and the hash breaks, and the original is kept. Live option: type or say a different drug, like "bute, 2 grams, IV, left jugular", and watch it flag the mismatch against the label.</aside>
+  <aside class="notes notes-cut">So we put Daentra's camera in the treatment bay. The vet says the dose, the camera reads the vial, and what matches is verified. The vet signs, it's sealed, and any edit breaks the seal. (Press right arrow on each sentence.)</aside>
+</section>
+
+<!-- cut: close -->
+<section class="slide" data-only="cut" data-cut="1" data-title="Same box. New room.">
+  <div class="kicker">Why Daentra, why now</div>
+  <h1>Same box. New room. The buyer already requires the record.</h1>
+  <div class="why3">
+    <div class="card"><h3>Same box</h3><p>Daentra's camera and mic on a stand in the bay. The output switches from dental codes to the HISA treatment report.</p></div>
+    <div class="card"><h3>$51M a year</h3><p>What HISA spends on anti-doping and medication control, proving after the race what was given.</p></div>
+    <div class="card"><h3>One bay</h3><p>Week one: one treatment bay, one vet, who signs every record before anything is filed.</p></div>
+  </div>
+  <p class="closer">&ldquo;We say what happened. We do not guess.&rdquo; <em>Daentra</em></p>
+  <aside class="notes">Same box, new room. HISA spends 51 million dollars a year proving this after the race. We prove it in the room.</aside>
 </section>
 
 <!-- 7 demo check -->
@@ -704,6 +749,11 @@ $('#modelKv').innerHTML = `<dt>Ranking quality (AUC)</dt><dd>${T.model_auc.toFix
   <dt>Trained on</dt><dd>2011 to 2020, tuned on 2021 to 2022</dd>
   <dt>Tested once on</dt><dd>${T.years}: ${fmt(T.trainer_years)} trainer-years, ${T.deaths} with a death</dd>
   <dt>Lift over baseline</dt><dd>+${((T.model_top10 - T.baseline_top10) * 100).toFixed(1)} points, 95% interval ${(T.diff_ci[0] * 100).toFixed(1)} to ${(T.diff_ci[1] * 100).toFixed(1)}</dd>`;
+$('#pfRatio').textContent = D.headline.ratio.toFixed(2) + '\u00d7';
+$('#pfRatioCap').textContent = `Trainers with an earlier drug ruling had a horse die the next year ${pct(D.headline.with_drug)} of the time, against ${pct(D.headline.without)} for everyone else.`;
+$('#pfRatioSrc').textContent = `${fmt(D.stats.rulings_total)} New York rulings joined to ${fmt(D.stats.incidents_total)} horse death and injury records, ${fmt(D.panel.trainer_years)} trainer-years, ${D.panel.years}.`;
+$('#pfTop').textContent = pct(T.model_top10);
+$('#pfTopCap').textContent = `of ${T.years} horse deaths came from the 10% of trainers our model flagged before each year began. Flagging by last year's deaths caught ${pct(T.baseline_top10)}.`;
 (function ci() {
   const W = 780, H = 210, px = 190, pw = 520, max = .7;
   const s = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Model vs baseline capture' }, $('#chartModel'));
@@ -1026,7 +1076,10 @@ $('#cl2').textContent = pct(T.model_top10);
 })();
 
 /* ---------- deck engine ---------- */
+const CUT = new URLSearchParams(location.search).has('cut');
+document.querySelectorAll('.slide').forEach(s => { if (CUT ? !s.dataset.cut : s.dataset.only === 'cut') s.remove(); });
 const slides = [...document.querySelectorAll('.slide')];
+const notesOf = sl => ((CUT && sl.querySelector('.notes-cut')) || sl.querySelector('.notes:not(.notes-cut)')).textContent;
 const mainCount = slides.filter(s => !s.dataset.apx).length;
 const sRec = { step: 0, max: 5 }, sChk = { step: 0, max: 2 };
 const stepper = { sRecord: sRec, sCheck: sChk };
@@ -1046,13 +1099,13 @@ function next() { const s = stepper[slides[cur].id]; if (s && s.step < s.max) se
 function prev() { const s = stepper[slides[cur].id]; if (s && s.step > 0) setStep(s.step - 1); else go(cur - 1, true); }
 function chrome() {
   const sl = slides[cur];
-  $('#foot > span').style.visibility = cur === 0 ? 'hidden' : 'visible';
+  $('#foot > span').style.visibility = cur === 0 && !CUT ? 'hidden' : 'visible';
   $('#count').textContent = sl.dataset.apx || `${String(cur + 1).padStart(2, '0')} / ${String(mainCount).padStart(2, '0')}`;
   $('#progress').style.width = Math.min(100, ((cur + 1) / mainCount) * 100) + '%';
   const s = stepper[sl.id];
   $('#steps').innerHTML = s ? Array.from({ length: s.max + 1 }, (_, k) => `<i class="${k <= s.step ? 'on' : ''}" data-k="${k}"></i>`).join('') : '';
   document.querySelectorAll('#steps i').forEach(d => d.onclick = () => setStep(+d.dataset.k));
-  $('#notesText').textContent = sl.querySelector('.notes').textContent;
+  $('#notesText').textContent = notesOf(sl);
   updatePresenter();
 }
 function hideHint() { const h = $('#hint'); if (h) h.style.opacity = 0; }
@@ -1110,7 +1163,7 @@ function updatePresenter() {
   d.getElementById('pos').textContent = sl.dataset.apx ? 'Appendix ' + sl.dataset.apx : `Slide ${cur + 1} of ${mainCount}`;
   d.getElementById('t').textContent = sl.dataset.title;
   d.getElementById('step').textContent = s ? `Demo step ${s.step} of ${s.max}` : '';
-  d.getElementById('n').textContent = sl.querySelector('.notes').textContent;
+  d.getElementById('n').textContent = notesOf(sl);
   d.getElementById('nx').textContent = s && s.step < s.max ? 'next demo step' : (slides[cur + 1] ? slides[cur + 1].dataset.title : 'End');
 }
 
@@ -1129,6 +1182,7 @@ function onKey(e) {
   else if (k === 'p' || k === 'P') openPresenter();
   else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
   else if (k === 'r' || k === 'R') { demo.line = DEFAULT_LINE; demo.heard = parse(DEFAULT_LINE); demo.custom = false; demo.sealedHash = null; $('#say').value = ''; sRec.step = 0; sChk.step = 0; const id = slides[cur].id; if (render[id]) render[id](); chrome(); }
+  else if (k === 'c' || k === 'C') { location.href = location.pathname + (CUT ? '' : '?cut'); }
   else if (/^[1-9]$/.test(k)) go(+k - 1);
 }
 document.addEventListener('keydown', onKey);
@@ -1140,7 +1194,7 @@ window.__deck = { parse, judge, demo, go, next, prev, setStep };
 
 addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (Number.isFinite(n) && n - 1 !== cur) go(n - 1); });
 const start = parseInt(location.hash.slice(1), 10);
-renderRecord(); renderCheck();
+if ($('#sRecord')) renderRecord(); if ($('#sCheck')) renderCheck();
 slides[0].classList.add('active');
 go(Number.isFinite(start) ? start - 1 : 0);
 })();
