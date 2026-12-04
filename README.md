@@ -2,6 +2,11 @@
 
 **Start with [TRACKER.md](TRACKER.md). It shows who owns what and what's due next.**
 
+## Run the demo
+- Open `app/index.html` in Chrome. Arrow keys or a clicker move through it. `N` shows speaker notes, `P` opens a presenter window with a timer, `O` shows every slide, `R` resets the demo.
+- For the Speak button, serve it locally so Chrome allows the mic: `python3 -m http.server 8000 -d app`, then open http://localhost:8000.
+- Rebuild the numbers: put the two data.ny.gov CSVs (`ny_rulings.csv`, `ny_equine.csv`) and the Jockey Club New York PDF (`jc_newyork.pdf`) in `data/raw/`, then run `.venv/bin/python model/build.py`. Links are in `data/sources.csv`.
+
 ## The challenge
 Use public data to build a product that tells a hospital something about a population's health, or a model of a network of healthcare providers. Full text in [BRIEF.md](BRIEF.md).
 

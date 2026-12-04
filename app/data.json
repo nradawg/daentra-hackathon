@@ -1,0 +1,520 @@
+{
+ "stats": {
+  "rulings_total": 40421,
+  "trainer_rulings": 22175,
+  "drug_rulings": 2328,
+  "dropped_leak": 4,
+  "trainers_with_death": 609,
+  "matched_to_rulings": 459,
+  "incidents_total": 5514,
+  "deaths_total": 2020
+ },
+ "panel": {
+  "trainer_years": 12403,
+  "deaths": 915,
+  "years": "2011 to 2025"
+ },
+ "headline": {
+  "with_drug": 0.1181,
+  "n_with": 4734,
+  "without": 0.0464,
+  "n_without": 7669,
+  "ratio": 2.55,
+  "strata": [
+   {
+    "band": "No other rulings",
+    "with_drug": 0.0987,
+    "n_with": 1672,
+    "without": 0.0701,
+    "n_without": 2010
+   },
+   {
+    "band": "1 to 2 other rulings",
+    "with_drug": 0.0452,
+    "n_with": 1680,
+    "without": 0.0158,
+    "n_without": 4315
+   },
+   {
+    "band": "3 or more other rulings",
+    "with_drug": 0.0432,
+    "n_with": 695,
+    "without": 0.0172,
+    "n_without": 758
+   }
+  ]
+ },
+ "validation": {
+  "logistic": {
+   "auc": 0.859,
+   "top10": 0.531
+  },
+  "boosted_trees": {
+   "auc": 0.86,
+   "top10": 0.52
+  }
+ },
+ "model": "logistic",
+ "test": {
+  "years": "2023 to 2025",
+  "trainer_years": 1582,
+  "deaths": 132,
+  "base_rate": 0.0834,
+  "model_auc": 0.861,
+  "baseline_auc": 0.765,
+  "model_top10": 0.515,
+  "baseline_top10": 0.391,
+  "model_ci": [
+   0.422,
+   0.593
+  ],
+  "baseline_ci": [
+   0.311,
+   0.477
+  ],
+  "diff_ci": [
+   0.054,
+   0.175
+  ]
+ },
+ "coefficients": [
+  {
+   "feature": "tb_share",
+   "odds_per_sd": 2.42
+  },
+  {
+   "feature": "inc_3y",
+   "odds_per_sd": 1.38
+  },
+  {
+   "feature": "deaths_3y",
+   "odds_per_sd": 1.35
+  },
+  {
+   "feature": "yrs_since_drug",
+   "odds_per_sd": 0.79
+  },
+  {
+   "feature": "deaths_prev",
+   "odds_per_sd": 1.2
+  },
+  {
+   "feature": "tenure",
+   "odds_per_sd": 1.19
+  },
+  {
+   "feature": "fines_3y",
+   "odds_per_sd": 1.15
+  },
+  {
+   "feature": "other_3y",
+   "odds_per_sd": 0.87
+  },
+  {
+   "feature": "susp_3y",
+   "odds_per_sd": 0.92
+  },
+  {
+   "feature": "drug_all",
+   "odds_per_sd": 1.03
+  },
+  {
+   "feature": "drug_3y",
+   "odds_per_sd": 0.99
+  }
+ ],
+ "ablation": [
+  {
+   "features": "Full record",
+   "auc": 0.861,
+   "top10": 0.515
+  },
+  {
+   "features": "Record without drug rulings",
+   "auc": 0.852,
+   "top10": 0.53
+  },
+  {
+   "features": "Past deaths plus drug rulings",
+   "auc": 0.798,
+   "top10": 0.492
+  },
+  {
+   "features": "Past deaths only",
+   "auc": 0.773,
+   "top10": 0.498
+  }
+ ],
+ "yearly": [
+  {
+   "year": 2009,
+   "deaths": 50,
+   "starts": 30156,
+   "per_1000": 1.66
+  },
+  {
+   "year": 2010,
+   "deaths": 83,
+   "starts": 29077,
+   "per_1000": 2.85
+  },
+  {
+   "year": 2011,
+   "deaths": 68,
+   "starts": 28084,
+   "per_1000": 2.42
+  },
+  {
+   "year": 2012,
+   "deaths": 66,
+   "starts": 29100,
+   "per_1000": 2.27
+  },
+  {
+   "year": 2013,
+   "deaths": 46,
+   "starts": 28405,
+   "per_1000": 1.62
+  },
+  {
+   "year": 2014,
+   "deaths": 48,
+   "starts": 27050,
+   "per_1000": 1.77
+  },
+  {
+   "year": 2015,
+   "deaths": 30,
+   "starts": 26736,
+   "per_1000": 1.12
+  },
+  {
+   "year": 2016,
+   "deaths": 37,
+   "starts": 25640,
+   "per_1000": 1.44
+  },
+  {
+   "year": 2017,
+   "deaths": 42,
+   "starts": 24388,
+   "per_1000": 1.72
+  },
+  {
+   "year": 2018,
+   "deaths": 29,
+   "starts": 22479,
+   "per_1000": 1.29
+  },
+  {
+   "year": 2019,
+   "deaths": 25,
+   "starts": 21547,
+   "per_1000": 1.16
+  },
+  {
+   "year": 2020,
+   "deaths": 24,
+   "starts": 14963,
+   "per_1000": 1.6
+  },
+  {
+   "year": 2021,
+   "deaths": 28,
+   "starts": 19654,
+   "per_1000": 1.42
+  },
+  {
+   "year": 2022,
+   "deaths": 29,
+   "starts": 18993,
+   "per_1000": 1.53
+  },
+  {
+   "year": 2023,
+   "deaths": 38,
+   "starts": 18776,
+   "per_1000": 2.02
+  },
+  {
+   "year": 2024,
+   "deaths": 14,
+   "starts": 18716,
+   "per_1000": 0.75
+  },
+  {
+   "year": 2025,
+   "deaths": 22,
+   "starts": 18719,
+   "per_1000": 1.18
+  }
+ ],
+ "top20": [
+  {
+   "id": "T-08CF40",
+   "rank": 1,
+   "pct": 99.8,
+   "score": 0.986,
+   "drug_all": 3,
+   "deaths_3y": 14,
+   "died_this_year": true
+  },
+  {
+   "id": "T-62B31F",
+   "rank": 2,
+   "pct": 99.6,
+   "score": 0.905,
+   "drug_all": 5,
+   "deaths_3y": 5,
+   "died_this_year": true
+  },
+  {
+   "id": "T-7E6C83",
+   "rank": 3,
+   "pct": 99.4,
+   "score": 0.872,
+   "drug_all": 0,
+   "deaths_3y": 3,
+   "died_this_year": true
+  },
+  {
+   "id": "T-7638D0",
+   "rank": 4,
+   "pct": 99.2,
+   "score": 0.867,
+   "drug_all": 6,
+   "deaths_3y": 6,
+   "died_this_year": true
+  },
+  {
+   "id": "T-79552F",
+   "rank": 5,
+   "pct": 99.0,
+   "score": 0.808,
+   "drug_all": 11,
+   "deaths_3y": 3,
+   "died_this_year": true
+  },
+  {
+   "id": "T-F223A0",
+   "rank": 6,
+   "pct": 98.8,
+   "score": 0.742,
+   "drug_all": 1,
+   "deaths_3y": 5,
+   "died_this_year": false
+  },
+  {
+   "id": "T-89C616",
+   "rank": 7,
+   "pct": 98.6,
+   "score": 0.732,
+   "drug_all": 2,
+   "deaths_3y": 6,
+   "died_this_year": true
+  },
+  {
+   "id": "T-270B1F",
+   "rank": 8,
+   "pct": 98.4,
+   "score": 0.662,
+   "drug_all": 9,
+   "deaths_3y": 5,
+   "died_this_year": false
+  },
+  {
+   "id": "T-15727D",
+   "rank": 9,
+   "pct": 98.2,
+   "score": 0.652,
+   "drug_all": 4,
+   "deaths_3y": 3,
+   "died_this_year": true
+  },
+  {
+   "id": "T-34C23B",
+   "rank": 10,
+   "pct": 98.0,
+   "score": 0.631,
+   "drug_all": 0,
+   "deaths_3y": 6,
+   "died_this_year": true
+  },
+  {
+   "id": "T-C7C794",
+   "rank": 11,
+   "pct": 97.8,
+   "score": 0.618,
+   "drug_all": 3,
+   "deaths_3y": 3,
+   "died_this_year": false
+  },
+  {
+   "id": "T-0F08CD",
+   "rank": 12,
+   "pct": 97.7,
+   "score": 0.604,
+   "drug_all": 0,
+   "deaths_3y": 8,
+   "died_this_year": false
+  },
+  {
+   "id": "T-1FA618",
+   "rank": 13,
+   "pct": 97.5,
+   "score": 0.561,
+   "drug_all": 1,
+   "deaths_3y": 4,
+   "died_this_year": true
+  },
+  {
+   "id": "T-23D733",
+   "rank": 14,
+   "pct": 97.3,
+   "score": 0.557,
+   "drug_all": 2,
+   "deaths_3y": 4,
+   "died_this_year": true
+  },
+  {
+   "id": "T-4F7217",
+   "rank": 15,
+   "pct": 97.1,
+   "score": 0.541,
+   "drug_all": 2,
+   "deaths_3y": 3,
+   "died_this_year": true
+  },
+  {
+   "id": "T-56DCE3",
+   "rank": 16,
+   "pct": 96.9,
+   "score": 0.49,
+   "drug_all": 5,
+   "deaths_3y": 2,
+   "died_this_year": false
+  },
+  {
+   "id": "T-61BA63",
+   "rank": 17,
+   "pct": 96.7,
+   "score": 0.469,
+   "drug_all": 0,
+   "deaths_3y": 2,
+   "died_this_year": false
+  },
+  {
+   "id": "T-1C4A36",
+   "rank": 18,
+   "pct": 96.5,
+   "score": 0.449,
+   "drug_all": 1,
+   "deaths_3y": 4,
+   "died_this_year": true
+  },
+  {
+   "id": "T-F8617F",
+   "rank": 19,
+   "pct": 96.3,
+   "score": 0.425,
+   "drug_all": 2,
+   "deaths_3y": 3,
+   "died_this_year": false
+  },
+  {
+   "id": "T-A7096B",
+   "rank": 20,
+   "pct": 96.1,
+   "score": 0.42,
+   "drug_all": 4,
+   "deaths_3y": 3,
+   "died_this_year": false
+  }
+ ],
+ "examples": [
+  {
+   "id": "T-B1FC56",
+   "year": 2025,
+   "score": 0.209,
+   "pct": 90.6,
+   "note": "Flagged before the year began, with no death the year before. A horse died that year.",
+   "events": [
+    {
+     "year": 2022,
+     "kind": "drug",
+     "label": "phenylbutazone"
+    },
+    {
+     "year": 2022,
+     "kind": "death",
+     "label": "horse death"
+    },
+    {
+     "year": 2022,
+     "kind": "death",
+     "label": "horse death"
+    },
+    {
+     "year": 2025,
+     "kind": "death",
+     "label": "horse death"
+    }
+   ]
+  },
+  {
+   "id": "T-B8E25A",
+   "year": 2025,
+   "score": 0.239,
+   "pct": 92.2,
+   "note": "Flagged. No death that year. The score is a priority list, not a verdict.",
+   "events": [
+    {
+     "year": 2013,
+     "kind": "drug",
+     "label": "flunixin"
+    },
+    {
+     "year": 2015,
+     "kind": "death",
+     "label": "horse death"
+    },
+    {
+     "year": 2017,
+     "kind": "drug",
+     "label": "medication rule"
+    },
+    {
+     "year": 2017,
+     "kind": "drug",
+     "label": "medication rule"
+    },
+    {
+     "year": 2024,
+     "kind": "death",
+     "label": "horse death"
+    }
+   ]
+  }
+ ],
+ "handcheck": {
+  "sampled": 100,
+  "correct": 95,
+  "precision": 0.95,
+  "misses": "5 were not horse medication: 2 human drug tests, 3 where 'needle' matched 'needlessly' or a horse name. The tagger was fixed to exclude these.",
+  "lasix_timing": 14,
+  "note": "Hand check of 100 randomly sampled drug-tagged trainer rulings (seed 42), read one by one on 2026-12-04. 14 of the 100 were a horse not getting its Lasix shot by the required time."
+ },
+ "features": [
+  "drug_all",
+  "drug_3y",
+  "yrs_since_drug",
+  "other_3y",
+  "fines_3y",
+  "susp_3y",
+  "deaths_prev",
+  "deaths_3y",
+  "inc_3y",
+  "tenure",
+  "tb_share"
+ ]
+}

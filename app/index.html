@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prove what the horse was given</title>
+<style>
+@font-face{font-family:'Merriweather';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Merriweather-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Merriweather';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/Merriweather-italic-400.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/Inter-var.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/JetBrainsMono-var.woff2) format('woff2')}
+
+:root{
+  /* Daentra palette, taken from daentra.com */
+  --bg:#f7f3ee; --card:#fbf8f3; --wash:#f1e9dd;
+  --line:#e7e0d0; --line-2:#d9cfc0; --compare:#c4b09a;
+  --muted:#7d6248; --ink-2:#39291c; --ink:#0f0903; --carbon:#151515;
+  --rust:#cc7c2c; --rust-deep:#7c4b18; --rust-tint:#f6e2d3;
+  --brick:#b0443a; --brick-tint:#f9ecea;
+  --forest:#488439; --forest-ink:#3b6e2f; --forest-tint:#e6f3e2;
+  --capri:#34758d; --capri-tint:#eef6f9;
+  --serif:Merriweather,Georgia,serif;
+  --fig:"Instrument Serif",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--wash)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 96px 0;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.notes{display:none}
+
+.kicker{font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rust-deep);margin-bottom:24px}
+h1{font:400 56px/1.12 var(--serif);letter-spacing:-.015em;color:var(--ink);max-width:1240px}
+h1.sm{font-size:44px}
+h1.xs{font-size:36px}
+.lede{font:400 23px/1.5 var(--sans);color:var(--ink-2);max-width:820px;margin-top:24px}
+.fig{font-family:var(--fig);font-weight:400;letter-spacing:-.02em;line-height:.88;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.src{font:400 13px/1.45 var(--sans);color:var(--muted)}
+.body{font:400 19px/1.55 var(--sans);color:var(--ink-2)}
+.label{font:600 15px/1.3 var(--sans);color:var(--ink)}
+.mono{font-family:var(--mono)}
+.rule{height:1px;background:var(--line)}
+
+/* chrome */
+#foot{position:absolute;left:96px;right:96px;bottom:30px;display:flex;align-items:center;justify-content:space-between;font:400 13px var(--sans);color:var(--muted);z-index:5}
+#foot .nav{display:flex;align-items:center;gap:6px}
+#foot .nav button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+#foot .nav button:hover{background:var(--wash);color:var(--ink)}
+#count{font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+#progress{position:absolute;left:0;bottom:0;height:2px;background:var(--rust);transition:width .45s var(--ease);z-index:5}
+#steps{display:flex;gap:6px;margin-right:16px}
+#steps i{width:6px;height:6px;border-radius:50%;background:var(--line-2);cursor:pointer}
+#steps i.on{background:var(--rust)}
+
+/* overlays outside the stage */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:var(--card);border-top:1px solid var(--line-2);padding:20px 32px 24px;font:400 18px/1.55 var(--sans);color:var(--ink-2);transform:translateY(100%);transition:transform .35s var(--ease);z-index:20}
+#notes.open{transform:none}
+#notes b{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rust-deep);margin-bottom:8px}
+#overview{position:fixed;inset:0;background:rgba(247,243,238,.97);z-index:30;display:none;padding:48px;overflow:auto}
+#overview.open{display:block}
+#overview .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1400px;margin:0 auto}
+#overview .tile{text-align:left;padding:18px 20px;border:1px solid var(--line);border-radius:6px;background:var(--card);min-height:120px}
+#overview .tile:hover,#overview .tile.cur{border-color:var(--rust)}
+#overview .tile small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+#overview .tile span{font:400 18px/1.35 var(--serif);color:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:var(--carbon);color:#f7f3ee;font:400 13px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:40}
+#tip.on{opacity:1}
+
+/* 1 title */
+.s-title{display:grid;grid-template-columns:1fr 470px;column-gap:72px;align-items:center;padding-top:0}
+.s-title .left{padding-top:24px}
+.s-title h1{font-size:82px;line-height:1.06}
+.s-title .lede{margin-top:32px}
+.s-title .meta{margin-top:56px;display:flex;gap:14px;align-items:center;font:400 15px var(--sans);color:var(--muted)}
+.s-title .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--compare)}
+.hint{position:absolute;left:96px;bottom:72px;font:400 13px var(--sans);color:var(--muted);transition:opacity .5s}
+.hint kbd{font:500 12px var(--mono);border:1px solid var(--line-2);border-radius:3px;padding:1px 6px;color:var(--ink-2);background:var(--card)}
+.seal-card{padding:28px 30px}
+.seal-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.seal-card .rec{font:400 15px/1.9 var(--mono);color:var(--ink-2)}
+.seal-card .rec span{color:var(--muted)}
+.seal-card .hash{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font:400 12.5px/1.6 var(--mono);color:var(--muted);word-break:break-all}
+
+/* pills, chips */
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.02em;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.pill svg{width:12px;height:12px}
+.pill.ok{background:var(--forest-tint);color:var(--forest-ink)}
+.pill.bad{background:var(--brick-tint);color:var(--brick)}
+.pill.info{background:var(--capri-tint);color:var(--capri)}
+.pill.wait{background:var(--wash);color:var(--muted)}
+.pill.rust{background:var(--rust-tint);color:var(--rust-deep)}
+
+/* 2 problem */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.case{padding:40px 40px 32px;display:flex;flex-direction:column;min-height:360px}
+.case .eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.case h3{font:400 31px/1.3 var(--serif);color:var(--ink);margin-bottom:16px;letter-spacing:-.01em}
+.case .body{flex:1}
+.case .src{margin-top:20px}
+.closer{margin-top:60px;font:italic 400 30px/1.4 var(--serif);color:var(--ink-2);max-width:1100px}
+.closer em{font-style:normal;color:var(--rust-deep)}
+
+/* 3 money */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.tile3{padding:34px 32px 28px;display:flex;flex-direction:column;min-height:440px}
+.tile3 .fig{font-size:120px}
+.tile3 .label{margin-top:22px;font-size:17px}
+.tile3 .body{margin-top:12px;flex:1;font-size:18px}
+
+/* 4 finding */
+.find{display:grid;grid-template-columns:520px 1fr;gap:64px;margin-top:40px}
+.files{display:flex;flex-direction:column;gap:10px}
+.file{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px}
+.file b{font:500 16px var(--sans);color:var(--ink)}
+.file span{font:400 15px var(--mono);color:var(--muted)}
+.join{display:flex;align-items:center;gap:10px;font:400 14px var(--sans);color:var(--muted);padding:2px 20px}
+.join svg{flex:none}
+.find .fig{font-size:180px;margin-top:36px;color:var(--rust-deep)}
+.find .cap{font:400 19px/1.5 var(--sans);color:var(--ink-2);margin-top:14px;max-width:500px}
+.chart-title{font:500 17px var(--sans);color:var(--ink)}
+.chart-sub{font:400 14px var(--sans);color:var(--muted);margin-top:4px}
+.legend{display:flex;gap:20px;margin-top:14px;font:400 14px var(--sans);color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.footnote{position:absolute;left:96px;right:96px;bottom:76px;font:400 13px/1.5 var(--sans);color:var(--muted)}
+
+/* 5 model */
+.model{display:grid;grid-template-columns:520px 1fr;gap:64px;margin-top:40px}
+.model .fig{font-size:180px;color:var(--rust-deep)}
+.model .cap{font:400 19px/1.5 var(--sans);color:var(--ink-2);margin-top:16px;max-width:500px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:30px;font:400 15px/1.4 var(--sans)}
+.kv dt{color:var(--muted)}
+.kv dd{color:var(--ink)}
+.honest{margin-top:28px;padding:20px 24px;border-left:2px solid var(--rust);background:var(--card);font:400 17px/1.55 var(--sans);color:var(--ink-2);border-radius:0 6px 6px 0}
+
+/* 6 demo record */
+.demo-head{display:flex;justify-content:space-between;align-items:flex-end}
+.demo-head .stepline{font:400 14px var(--sans);color:var(--muted);padding-bottom:8px}
+.demo-head .stepline b{font-weight:600;color:var(--ink)}
+.demo{display:grid;grid-template-columns:740px 1fr;gap:28px;margin-top:28px}
+.cam{position:relative;width:740px;height:416px;background:var(--carbon);border-radius:6px;overflow:hidden}
+.cam svg.art{position:absolute;inset:0}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cam.live video{display:block}
+.cam.live .drawing{display:none}
+.hud{position:absolute;font:500 12px/1 var(--mono);letter-spacing:.06em;color:#e7e0d0}
+.hud.tl{left:16px;top:16px}
+.hud.tr{right:16px;top:16px;display:flex;gap:8px;align-items:center}
+.hud.bl{left:16px;bottom:16px;display:flex;gap:10px;align-items:center}
+.hud.br{right:16px;bottom:16px;color:#a8957f}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:var(--brick)}
+.cam.idle .rec-dot{background:#5a4a3c}
+.wave{display:flex;gap:2px;align-items:center;height:14px}
+.wave i{width:2px;background:#e7e0d0;opacity:.8;border-radius:1px}
+.det{opacity:0;transition:opacity .4s var(--ease)}
+.det.on{opacity:1}
+.det text{font:500 11.5px var(--mono);letter-spacing:.04em}
+.trans{margin-top:14px;padding:14px 18px 12px}
+.trans .rows{min-height:108px;display:flex;flex-direction:column;gap:8px}
+.trow{display:grid;grid-template-columns:62px 62px 1fr;gap:10px;align-items:baseline;font:400 15px/1.4 var(--sans);color:var(--ink-2)}
+.trow.new{animation:rise .45s var(--ease)}
+.trow .t{font:400 13px var(--mono);color:var(--muted)}
+.trow .who{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.trow .who.h{color:var(--capri)}
+.trow .who.s{color:var(--rust-deep)}
+.trans .empty{font:400 15px var(--sans);color:var(--muted);padding-top:4px}
+.ctrl{display:flex;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.ctrl input{flex:1;height:36px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);padding:0 12px;font-size:14px;outline:none}
+.ctrl input:focus{border-color:var(--rust)}
+.ctrl button{height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:4px;font:500 13px var(--sans);color:var(--ink-2);background:var(--card)}
+.ctrl button:hover{border-color:var(--rust);color:var(--ink)}
+.ctrl button.on{border-color:var(--brick);color:var(--brick)}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.report{padding:22px 26px 20px;display:flex;flex-direction:column;height:592px}
+.report .rh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.report .rh h3{font:400 22px/1.2 var(--serif);color:var(--ink)}
+.report .rh small{display:block;font:400 13px var(--sans);color:var(--muted);margin-top:6px}
+.fields{display:flex;flex-direction:column}
+.frow{display:grid;grid-template-columns:118px 1fr auto;gap:12px;align-items:center;min-height:45px;border-bottom:1px solid var(--line);padding:5px 0}
+.frow .k{font:400 14px var(--sans);color:var(--muted)}
+.frow .v{font:500 17px var(--sans);color:var(--ink)}
+.frow .v.empty{color:var(--line-2);font-weight:400}
+.frow .v small.fwhy{display:block;font:400 12.5px/1.35 var(--sans);color:var(--muted);margin-top:2px}
+.frow .v small.fwhy.bad{color:var(--brick)}
+.frow .v s{color:var(--muted);font-weight:400;margin-right:8px}
+.frow.flash{animation:flash .9s var(--ease)}
+@keyframes flash{from{background:var(--rust-tint)}to{background:transparent}}
+.sealbox{margin-top:auto;padding-top:16px}
+.sealbtn{width:100%;height:44px;border:1px solid var(--rust-deep);border-radius:4px;font:500 15px var(--sans);color:var(--rust-deep)}
+.sealbtn:hover{background:var(--rust-tint)}
+.sealbtn:disabled{border-color:var(--line-2);color:var(--compare);cursor:default;background:none}
+.hashblock{font:400 12.5px/1.6 var(--mono);color:var(--ink-2);word-break:break-all}
+.hashblock .lbl{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+.hashblock.broken{color:var(--brick)}
+.tamper{margin-top:12px;padding:12px 14px;border-radius:4px;background:var(--brick-tint);color:var(--brick);font:500 14px/1.45 var(--sans)}
+
+/* 7 demo check */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.panel{padding:24px 28px}
+.panel h3{font:400 22px/1.25 var(--serif);color:var(--ink)}
+.panel .sub{font:400 14px var(--sans);color:var(--muted);margin-top:6px}
+.mini{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:20px;font:400 15px var(--sans)}
+.mini dt{color:var(--muted)}
+.mini dd{color:var(--ink);font-weight:500}
+.verdict{margin-top:22px;display:flex;align-items:center;gap:14px;opacity:0;transition:opacity .4s var(--ease)}
+.verdict.on{opacity:1}
+.verdict .big{font:400 34px/1 var(--serif)}
+.verdict .big.bad{color:var(--brick)}
+.verdict .big.ok{color:var(--forest-ink)}
+.why{margin-top:10px;font:400 15px/1.5 var(--sans);color:var(--ink-2);opacity:0;transition:opacity .4s var(--ease)}
+.why.on{opacity:1}
+.fade{opacity:0;transition:opacity .45s var(--ease)}
+.fade.on{opacity:1}
+.tnote{margin-top:14px;font:400 13px/1.5 var(--sans);color:var(--muted)}
+
+/* 8 same box */
+.map{margin-top:40px;display:grid;grid-template-columns:200px 1fr 40px 1fr;align-items:stretch}
+.map .hd{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 0 14px}
+.map .hd.r{color:var(--rust-deep)}
+.map .c{padding:13px 0;border-top:1px solid var(--line);font:400 18px/1.4 var(--sans);color:var(--ink-2)}
+.map .c.k{color:var(--muted);font-size:15px;padding-top:15px}
+.map .c.r{color:var(--ink);font-weight:500}
+.map .c.arrow{color:var(--compare);text-align:center}
+.after{margin-top:30px;font:italic 400 24px/1.45 var(--serif);color:var(--ink-2)}
+
+/* 9 buyers */
+.buyers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.buyer{padding:36px 36px 32px;min-height:340px;display:flex;flex-direction:column}
+.buyer .role{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.buyer h3{font:400 32px/1.2 var(--serif);margin-top:14px;color:var(--ink)}
+.buyer .body{margin-top:16px;font-size:19px;flex:1}
+.buyer .num{font:400 15px var(--sans);color:var(--rust-deep);margin-top:16px;font-weight:500}
+.week{margin-top:28px;padding:28px 32px;display:grid;grid-template-columns:140px repeat(4,1fr);gap:24px;align-items:center}
+.week .wk{font:400 26px/1.1 var(--serif);color:var(--ink)}
+.week .st{font:400 16px/1.4 var(--sans);color:var(--ink-2);padding-left:16px;border-left:1px solid var(--line-2)}
+.week .st b{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rust-deep);margin-bottom:4px}
+
+/* 10 limits */
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:40px}
+.lim{padding:32px 0;border-top:1px solid var(--line)}
+.lim h4{font:500 22px/1.3 var(--sans);color:var(--ink)}
+.lim p{font:400 18px/1.5 var(--sans);color:var(--ink-2);margin-top:8px}
+
+/* 11 close */
+.s-close{display:flex;flex-direction:column;justify-content:center;padding-top:0}
+.s-close blockquote{font:italic 400 76px/1.12 var(--serif);letter-spacing:-.015em;color:var(--ink);max-width:1200px}
+.s-close .attr{margin-top:28px;font:400 17px var(--sans);color:var(--muted)}
+.s-close .row{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px}
+.s-close .row div{padding-top:16px;border-top:1px solid var(--line-2)}
+.s-close .row b{display:block;font:400 44px/1 var(--fig);color:var(--rust-deep)}
+.s-close .row span{display:block;margin-top:8px;font:400 15px/1.4 var(--sans);color:var(--ink-2)}
+.s-close .repo{margin-top:48px;font:400 15px var(--mono);color:var(--muted)}
+
+/* appendix */
+table.t{border-collapse:collapse;width:100%;font:400 14px var(--sans);font-variant-numeric:tabular-nums}
+table.t th{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 10px;border-bottom:1px solid var(--line-2)}
+table.t td{padding:4px 10px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+table.t td.num,table.t th.num{text-align:right}
+table.t td.id{font-family:var(--mono);color:var(--ink)}
+.apx{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:28px}
+.sources{margin-top:28px;columns:2;column-gap:56px}
+.sources li{break-inside:avoid;list-style:none;padding:12px 0;border-top:1px solid var(--line);font:400 15px/1.45 var(--sans);color:var(--ink-2)}
+.sources li span{display:block;font:400 12.5px var(--mono);color:var(--muted);margin-top:3px;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="stage" role="main">
+
+<!-- 1 -->
+<section class="slide s-title" data-title="Prove what the horse was given">
+  <div class="left">
+    <div class="kicker">Daentra hackathon &middot; BYU &middot; December 2026</div>
+    <h1>Prove what the horse was given.</h1>
+    <p class="lede">A verified treatment record for horse racing, built on Daentra's exam room camera.</p>
+    <div class="meta"><span>Nick, Kai and Sammy</span><span class="dot"></span><span>Daentra &times; Quant in Business &times; OpenAI Student Collective</span></div>
+  </div>
+  <div class="card seal-card" aria-label="Example sealed treatment record">
+    <div class="top"><span class="kicker" style="margin:0">Treatment record</span><span class="pill ok" data-icon="check">Sealed</span></div>
+    <div class="rec">
+      <div><span>drug&nbsp;&nbsp;</span> flunixin meglumine</div>
+      <div><span>dose&nbsp;&nbsp;</span> 500 mg &nbsp;IV</div>
+      <div><span>site&nbsp;&nbsp;</span> left jugular</div>
+      <div><span>time&nbsp;&nbsp;</span> 10:14:46</div>
+      <div><span>proof&nbsp;</span> heard + seen</div>
+    </div>
+    <div class="hash" id="titleHash"></div>
+  </div>
+  <div class="hint" id="hint"><kbd>&rarr;</kbd> next &nbsp;&nbsp; <kbd>N</kbd> notes &nbsp;&nbsp; <kbd>P</kbd> presenter view &nbsp;&nbsp; <kbd>O</kbd> all slides &nbsp;&nbsp; <kbd>F</kbd> full screen</div>
+  <aside class="notes">We took Daentra's exam room camera into a room where a federal rule already demands the record: the racehorse treatment bay.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Racing runs on what people say happened">
+  <div class="kicker">The problem</div>
+  <h1>Racing runs on what people say happened.</h1>
+  <div class="two">
+    <div class="card case">
+      <div class="eyebrow">Aqueduct, April 2024</div>
+      <h3>A horse breaks down. The test finds a drug nobody wrote down.</h3>
+      <p class="body">Authorize, trained by Bill Mott, was euthanized after a race. Samples showed flunixin. It was not in the vet's declared treatments, and no vet had entered it in the HISA portal.</p>
+      <div class="src">Thoroughbred Daily News, July 30, 2024</div>
+    </div>
+    <div class="card case">
+      <div class="eyebrow">Federal rule, in force today</div>
+      <h3>HISA Rule 2251 already requires the record.</h3>
+      <p class="body">Every vet who treats or examines a covered horse must report it electronically: through the HISA portal, the MedEnt app, or vet software integrated with HISA.</p>
+      <div class="src">HISA veterinary advisory on Rule 2251</div>
+    </div>
+  </div>
+  <p class="closer">The record is required. Nothing checks it against <em>what happened in the room.</em></p>
+  <aside class="notes">April 2024: a Bill Mott horse breaks down at Aqueduct and tests positive for flunixin. It wasn't in the vet's declared treatments or the HISA portal. Federal Rule 2251 already says every treatment must be reported electronically. Today that record is typed in after the fact, and nothing checks it.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Everyone pays to argue about what happened">
+  <div class="kicker">What it costs</div>
+  <h1>Everyone pays to argue about what happened.</h1>
+  <div class="tiles">
+    <div class="card tile3">
+      <div class="fig">$51M</div>
+      <div class="label">A year, spent proving it after the race</div>
+      <p class="body">HISA's 2026 budget is $77.2M. 66.5% of it goes to anti-doping and medication control.</p>
+      <div class="src">FTC order approving the 2026 HISA budget; TDN</div>
+    </div>
+    <div class="card tile3">
+      <div class="fig">$45,838</div>
+      <div class="label">One trainer, one positive test</div>
+      <p class="body">Mike Lauer's family spent it over five months fighting a metformin positive. The case never reached a hearing, and he was still billed $13,700 for starting arbitration.</p>
+      <div class="src">Thoroughbred Daily News, January 30, 2024</div>
+    </div>
+    <div class="card tile3">
+      <div class="fig">$5M</div>
+      <div class="label">Claim denied over one injection</div>
+      <p class="body">An insurer refused to pay on the stallion Laoban because of what a vet injected. A federal appeals court sided with the insurer.</p>
+      <div class="src">Cypress Creek Equine v. North American Specialty, 6th Cir. 2025</div>
+    </div>
+  </div>
+  <aside class="notes">What not knowing costs. HISA spends about 51 million dollars a year on testing, proving after the race what happened before it. One trainer spent 45 thousand fighting a single positive. An insurer denied a 5 million dollar claim over one injection, and a federal appeals court upheld it.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Two public files nobody joins">
+  <div class="kicker">What we found</div>
+  <h1>Two public files nobody joins.</h1>
+  <div class="find">
+    <div>
+      <div class="files">
+        <div class="card file"><b>NY commission rulings</b><span id="nRulings"></span></div>
+        <div class="join"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 0v22M2 16l5 6 5-6" fill="none" stroke="#c4b09a" stroke-width="1.5"/></svg>joined by trainer name</div>
+        <div class="card file"><b>NY horse deaths and injuries</b><span id="nIncidents"></span></div>
+      </div>
+      <div class="fig" id="ratioFig"></div>
+      <p class="cap" id="ratioCap"></p>
+    </div>
+    <div>
+      <div class="chart-title">The gap holds at every activity level</div>
+      <div class="chart-sub">Share of trainer-years with a horse death, grouped by how many other rulings the trainer had</div>
+      <div class="legend"><span><i style="background:var(--rust)"></i>Earlier drug ruling</span><span><i style="background:var(--compare)"></i>No drug ruling</span></div>
+      <div id="chartStrata"></div>
+    </div>
+  </div>
+  <p class="footnote" id="fn4"></p>
+  <aside class="notes">We joined two New York public files nobody looks at together: 40 thousand commission rulings and 5,500 horse deaths and injuries. Trainers with an earlier drug ruling had a horse die the next year 2.55 times as often. And it holds when you compare trainers with the same number of other rulings.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Public records flag where horses die next">
+  <div class="kicker">The model</div>
+  <h1>Public records flag where horses die next.</h1>
+  <div class="model">
+    <div>
+      <div class="fig" id="topFig"></div>
+      <p class="cap" id="topCap"></p>
+      <dl class="kv" id="modelKv"></dl>
+    </div>
+    <div>
+      <div class="chart-title">Share of 2023 to 2025 deaths caught by the top 10% flagged</div>
+      <div class="chart-sub">Held-out test years. Whiskers are 95% intervals from resampling trainers.</div>
+      <div id="chartModel" style="margin-top:22px"></div>
+      <div class="honest">Honest part: drug rulings add little once the full record is in. Treatments themselves are not public, so no model can see them. That is the gap a camera in the treatment bay fills.</div>
+    </div>
+  </div>
+  <aside class="notes">Then we trained a model that only sees records from before each year. On 2023 to 2025, held out, the top 10% it flagged held 51.5% of deaths, against 39% for the obvious baseline, last year's deaths. Honest part: drug rulings add little once the full record is in, because treatments aren't public. That's the gap a camera fills.</aside>
+</section>
+
+<!-- 6 demo record -->
+<section class="slide" data-title="The camera writes the record" data-steps="5" id="sRecord">
+  <div class="demo-head">
+    <div><div class="kicker">Live demo &middot; 1 of 2</div><h1 class="sm">The camera writes the record.</h1></div>
+    <div class="stepline" id="recStep"></div>
+  </div>
+  <div class="demo">
+    <div>
+      <div class="cam idle" id="cam">
+        <video id="camVideo" autoplay muted playsinline></video>
+        <svg class="art" viewBox="0 0 740 416" aria-hidden="true">
+          <g class="drawing" fill="none" stroke="#e7e0d0" stroke-width="1.5" stroke-linecap="round">
+            <!-- vial -->
+            <rect x="120" y="118" width="58" height="22" rx="3" opacity=".55"/>
+            <rect x="108" y="140" width="82" height="150" rx="10" opacity=".8"/>
+            <rect x="108" y="178" width="82" height="56" opacity=".35" fill="#e7e0d0" fill-opacity=".06"/>
+            <path d="M120 196h58M120 210h40" opacity=".35"/>
+            <!-- syringe -->
+            <path d="M262 262h-44M218 250v24" opacity=".7"/>
+            <rect x="262" y="246" width="216" height="32" rx="4" opacity=".85"/>
+            <rect x="263" y="247" width="150" height="30" fill="#cc7c2c" fill-opacity=".22" stroke="none"/>
+            <path d="M478 256h16v12h-16M494 262h86" opacity=".85"/>
+            <path d="M290 246v8M314 246v8M338 246v8M362 246v8M386 246v8M410 246v8M434 246v8M458 246v8" opacity=".5"/>
+            <!-- neck line -->
+            <path d="M560 0C548 120 596 250 740 340" opacity=".45"/>
+            <path d="M610 0C600 96 640 200 740 270" opacity=".25"/>
+          </g>
+          <g class="det" id="detVial"><path d="M96 106h16M96 106v16M202 106h-16M202 106v16M96 302h16M96 302v-16M202 302h-16M202 302v-16" stroke="#cc7c2c" stroke-width="2" fill="none"/><rect x="96" y="78" width="248" height="22" fill="#cc7c2c"/><text x="104" y="93" fill="#151515">LABEL  flunixin meglumine 50 mg/mL</text></g>
+          <g class="det" id="detSyr"><path d="M206 232h16M206 232v16M590 232h-16M590 232v16M206 292h16M206 292v-16M590 292h-16M590 292v-16" stroke="#cc7c2c" stroke-width="2" fill="none"/><rect x="206" y="300" width="172" height="22" fill="#cc7c2c"/><text x="214" y="315" fill="#151515">SYRINGE  10 mL drawn</text></g>
+          <g class="det" id="detSite"><circle cx="590" cy="190" r="34" stroke="#cc7c2c" stroke-width="2" fill="none"/><circle cx="590" cy="190" r="3" fill="#cc7c2c"/><rect x="452" y="140" width="210" height="22" fill="#cc7c2c" transform="translate(-2 -26)"/><text x="458" y="129" fill="#151515">INJECTION  left jugular</text></g>
+        </svg>
+        <div class="hud tl">CAM 1 &middot; BARN 12 &middot; BAY 3</div>
+        <div class="hud tr"><span class="rec-dot"></span><span>REC</span><span id="camClock">10:14:20</span></div>
+        <div class="hud bl"><span>MIC</span><span class="wave" id="wave"></span></div>
+        <div class="hud br" id="camLabel">STAGED FRAME</div>
+      </div>
+      <div class="card trans">
+        <div class="rows" id="tRows"></div>
+        <div class="ctrl">
+          <input id="say" type="text" placeholder="Type what the vet says, then Enter. Try a different drug." aria-label="What the vet says">
+          <button id="micBtn" type="button">Speak</button>
+          <button id="camBtn" type="button">Live camera</button>
+        </div>
+      </div>
+    </div>
+    <div class="card report">
+      <div class="rh">
+        <div><h3>HISA treatment report</h3><small>Rule 2251 &middot; draft for the vet to sign</small></div>
+        <span id="recStatus"></span>
+      </div>
+      <div class="fields" id="fields"></div>
+      <div class="sealbox" id="sealbox"></div>
+    </div>
+  </div>
+  <aside class="notes">Press right arrow to run each step. The vet says the drug, dose and route out loud. The camera reads the vial label and watches the injection. Fields that are both heard and seen are verified. The vet signs, and the record is sealed with a hash. Change the dose afterward and the hash breaks, and the original is kept. Live option: type or say a different drug, like "bute, 2 grams, IV, left jugular", and watch it flag the mismatch against the label.</aside>
+</section>
+
+<!-- 7 demo check -->
+<section class="slide" data-title="Rules run before the race" data-steps="2" id="sCheck">
+  <div class="demo-head">
+    <div><div class="kicker">Live demo &middot; 2 of 2</div><h1 class="sm">Rules run on the record before the race.</h1></div>
+    <div class="stepline" id="chkStep"></div>
+  </div>
+  <div class="check">
+    <div class="card panel">
+      <h3>Race entry check</h3>
+      <div class="sub">Runs the moment the horse is entered. Nothing is filed without a person.</div>
+      <dl class="mini" id="entryKv"></dl>
+      <div id="chartWindow" style="margin-top:22px"></div>
+      <div class="verdict" id="verdict"></div>
+      <p class="why" id="why"></p>
+      <p class="tnote">The window shown is an example. Real windows come from HISA's rules file, the same way Daentra runs a payer's coverage rules.</p>
+    </div>
+    <div class="card panel fade" id="trainerPanel">
+      <h3>Where to look first</h3>
+      <div class="sub">Our model's score for this trainer, built only from public records dated before 2025</div>
+      <div style="display:flex;align-items:baseline;gap:16px;margin-top:22px">
+        <div class="fig" style="font-size:92px;color:var(--rust-deep)" id="exPct"></div>
+        <div style="font:400 16px/1.45 var(--sans);color:var(--ink-2)" id="exWho"></div>
+      </div>
+      <div id="chartTimeline" style="margin-top:12px"></div>
+      <p class="tnote" id="exNote"></p>
+    </div>
+  </div>
+  <aside class="notes">Because the record exists at the moment of treatment, the rules can run before the race, not after a positive test. This horse is entered tomorrow, inside an example 48 hour window, so it is not cleared. Right side: our model tells HISA which barns to look at first. It is a priority list for review, not a verdict, and names are withheld.</aside>
+</section>
+
+<!-- 8 same box -->
+<section class="slide" data-title="Same box. New room.">
+  <div class="kicker">Why Daentra</div>
+  <h1>Same box. New room.</h1>
+  <div class="map">
+    <div class="hd"></div><div class="hd">In the dental room today</div><div class="hd"></div><div class="hd r">In the treatment bay</div>
+    <div class="c k">Where it sits</div><div class="c">Clamped to the exam light</div><div class="c arrow">&rarr;</div><div class="c r">On a portable stand in the bay</div>
+    <div class="c k">What it hears</div><div class="c">The dentist naming teeth and procedures</div><div class="c arrow">&rarr;</div><div class="c r">The vet naming drug, dose and route</div>
+    <div class="c k">What it sees</div><div class="c">Instruments and work in the mouth</div><div class="c arrow">&rarr;</div><div class="c r">The vial label, the syringe, the injection</div>
+    <div class="c k">What it writes</div><div class="c">CDT codes and a claim-ready note</div><div class="c arrow">&rarr;</div><div class="c r">A HISA Rule 2251 treatment report</div>
+    <div class="c k">Where it goes</div><div class="c">The chart, over FHIR</div><div class="c arrow">&rarr;</div><div class="c r">HISA's database, as integrated vet software</div>
+    <div class="c k">Rules layer</div><div class="c">Payer coverage rules at checkout</div><div class="c arrow">&rarr;</div><div class="c r">Stand-down rules before race entry</div>
+    <div class="c k">Proof</div><div class="c">Every code points to its evidence</div><div class="c arrow">&rarr;</div><div class="c r">Every field points to its evidence</div>
+  </div>
+  <p class="after">What changes is the output map and the rules file. The camera, the mic and the box stay the same.</p>
+  <aside class="notes">This is Daentra's product, unchanged. Same camera, same mic, same box. The output map goes from dental codes to the HISA report, and the payer rules layer becomes the stand-down rules. Rule 2251 already accepts records from integrated vet software, so there's a door in.</aside>
+</section>
+
+<!-- 9 buyers -->
+<section class="slide" data-title="The buyer already mandates this record">
+  <div class="kicker">Who pays</div>
+  <h1>The buyer already mandates this record.</h1>
+  <div class="buyers">
+    <div class="card buyer"><div class="role">Buyer</div><h3>HISA</h3><p class="body">Requires every treatment to be reported, then spends to prove it later with tests. A verified record at the moment of treatment is the thing it already asks vets for.</p><div class="num">About $51M a year on anti-doping and medication</div></div>
+    <div class="card buyer"><div class="role">Pays this week</div><h3>Mortality insurers</h3><p class="body">Pay or deny on what was given. A sealed record settles the question before it reaches a court.</p><div class="num">Laoban: $5M turned on one injection</div></div>
+    <div class="card buyer"><div class="role">Wants it for defense</div><h3>Trainers</h3><p class="body">Today they pay to prove a negative. A record of every treatment, heard and seen, is their best evidence.</p><div class="num">Lauer: $45,838 over five months</div></div>
+  </div>
+  <div class="card week">
+    <div class="wk">Week one</div>
+    <div class="st"><b>Hardware</b>One Daentra unit on a portable stand</div>
+    <div class="st"><b>Room</b>One treatment bay, one vet</div>
+    <div class="st"><b>Output</b>Dental codes switched to the HISA report</div>
+    <div class="st"><b>Check</b>The vet signs before anything is filed</div>
+  </div>
+  <aside class="notes">HISA mandates the record and pays for proof after the fact. Insurers pay or deny on what was given. Trainers pay to prove a negative. Week one is small: one unit, one treatment bay, one vet, and the vet signs before anything is filed.</aside>
+</section>
+
+<!-- 10 limits -->
+<section class="slide" data-title="Where this falls short">
+  <div class="kicker">What this is not</div>
+  <h1>Where this falls short.</h1>
+  <div class="limits">
+    <div class="lim"><h4>One state</h4><p>New York's public files only. Other states publish less.</p></div>
+    <div class="lim"><h4>No starts per trainer</h4><p>Public data has no per-trainer start counts, so we compared trainers with the same number of other rulings instead.</p></div>
+    <div class="lim"><h4>Keyword tags</h4><p>Drug rulings are tagged by keywords. We read 100 at random: 95 were right, and we fixed the tagger for the 5 that were not.</p></div>
+    <div class="lim"><h4>Drug rulings alone add little</h4><p>In the full model, the whole public record carries the signal. Treatment data would be new information, and we have not tested it.</p></div>
+    <div class="lim"><h4>A priority list, not a verdict</h4><p>Most flagged trainers had no death in a given year. Trainer names are withheld and replaced with codes.</p></div>
+    <div class="lim"><h4>The demo is staged</h4><p>The camera frame and label reads are scripted. The spoken-word parsing, the rule check and the sealing run live.</p></div>
+  </div>
+  <aside class="notes">What this is not: one state, no per-trainer start counts, keyword tags we hand-checked at 95 out of 100, and a score that's a list for review, not a verdict. In the demo the camera reads are staged; the parsing, rule check and hash run live.</aside>
+</section>
+
+<!-- 11 close -->
+<section class="slide s-close" data-title="We say what happened">
+  <blockquote>&ldquo;We say what happened.<br>We do not guess.&rdquo;</blockquote>
+  <div class="attr">Daentra's founding value. Racing needs it more than most rooms.</div>
+  <div class="row">
+    <div><b id="cl1"></b><span>death rate for trainers with an earlier drug ruling</span></div>
+    <div><b id="cl2"></b><span>of held-out deaths caught by the top 10% we flagged</span></div>
+    <div><b>One bay</b><span>to run it next week, with the vet signing every record</span></div>
+  </div>
+  <div class="repo">github.com/nradawg/daentra-hackathon</div>
+  <aside class="notes">Daentra's line is: we say what happened, we do not guess. Racing needs exactly that. Thank you, happy to take questions.</aside>
+</section>
+
+<!-- A1 -->
+<section class="slide" data-title="Appendix: deaths per 1,000 starts" data-apx="A1">
+  <div class="kicker">Appendix</div>
+  <h1 class="xs">New York racing deaths per 1,000 starts</h1>
+  <p class="lede" style="font-size:17px;margin-top:10px">Thoroughbred racing deaths from the state file, divided by Jockey Club starts. This is the statewide denominator the trainer files lack.</p>
+  <div id="chartYearly" style="margin-top:24px"></div>
+  <aside class="notes">Backup: statewide deaths per 1,000 starts, 2009 to 2025, using Jockey Club start counts as the denominator.</aside>
+</section>
+
+<!-- A2 -->
+<section class="slide" data-title="Appendix: 2025 priority list and ablation" data-apx="A2">
+  <div class="kicker">Appendix</div>
+  <h1 class="xs">2025 priority list, names withheld</h1>
+  <div class="apx">
+    <div><table class="t" id="tblTop"></table><p class="src" style="margin-top:10px" id="topNote"></p></div>
+    <div>
+      <div class="chart-title">What carries the signal</div>
+      <div class="chart-sub">Same model, different inputs, on 2023 to 2025</div>
+      <table class="t" id="tblAbl" style="margin-top:16px"></table>
+      <div class="chart-title" style="margin-top:36px">Hand check of the drug tagger</div>
+      <p class="body" style="font-size:15px;margin-top:8px" id="hcNote"></p>
+    </div>
+  </div>
+  <aside class="notes">Backup: the anonymized 2025 list and the ablation. The full record without drug rulings does as well as the full model.</aside>
+</section>
+
+<!-- A3 -->
+<section class="slide" data-title="Appendix: sources" data-apx="A3">
+  <div class="kicker">Appendix</div>
+  <h1 class="xs">Sources</h1>
+  <ul class="sources">
+    <li>Mott questions flunixin positive (Authorize, Aqueduct), Thoroughbred Daily News, July 30, 2024<span>thoroughbreddailynews.com/?p=426637</span></li>
+    <li>Lauer metformin case costs, Thoroughbred Daily News, January 30, 2024<span>thoroughbreddailynews.com/a-diabetes-drugs-outsized-contested-role-in-horse-racings-anti-doping-crusade</span></li>
+    <li>Court rejects $5M claim for racehorse death (Cypress Creek Equine v. North American Specialty, 6th Cir.), Risk &amp; Insurance, October 3, 2025<span>riskandinsurance.com/court-rejects-5m-claim-for-racehorse-death-rules-vitamin-injection-was-medication</span></li>
+    <li>FTC order approving the 2026 HISA budget<span>ftc.gov/system/files/ftc_gov/pdf/P222100Order2026HISABudget.pdf</span></li>
+    <li>HISA 2026 budget split, $77.2M gross, 66.5% anti-doping and medication control, TDN and Prism News<span>prismnews.com/sports/horse-racing/hisa-unveils-2026-budget-shifts-funding-formula-to-starts</span></li>
+    <li>HISA veterinary advisory: reporting covered horse treatment information (Rule 2251)<span>hisaus.org/news/veterinary-advisory-reporting-of-covered-horse-treatment-information-for-veterinarians-practicing-on-covered-racetracks</span></li>
+    <li>New York State Gaming Commission rulings, open data<span>data.ny.gov dataset igam-2tkj</span></li>
+    <li>New York equine death and breakdown incidents, open data<span>data.ny.gov dataset q6ts-kwhk</span></li>
+    <li>The Jockey Club Fact Book, New York racing statistics (starts)<span>jockeyclub.com</span></li>
+    <li>Daentra, product and values<span>daentra.com</span></li>
+  </ul>
+  <aside class="notes">Sources for every number in the deck.</aside>
+</section>
+
+<div id="foot"><span>Prove what the horse was given</span><div class="nav"><div id="steps"></div><button id="prevBtn" aria-label="Previous">&larr;</button><span id="count"></span><button id="nextBtn" aria-label="Next">&rarr;</button></div></div>
+<div id="progress"></div>
+</div>
+
+<div id="notes"><b>Speaker notes</b><div id="notesText"></div></div>
+<div id="overview"><div class="grid" id="ovGrid"></div></div>
+<div id="tip"></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.DATA;
+const $ = s => document.querySelector(s);
+const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+const fmt = n => n.toLocaleString('en-US');
+
+/* ---------- icons ---------- */
+const ICON = {
+  check: '<svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.2 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  alert: '<svg viewBox="0 0 12 12"><path d="M6 1.5l4.8 8.6H1.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 5v2.2M6 8.6v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  ear: '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="2" fill="currentColor"/></svg>',
+  clock: '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.6V6l1.6 1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  lock: '<svg viewBox="0 0 12 12"><rect x="2.2" y="5.2" width="7.6" height="5.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 5.2V3.8a2 2 0 014 0v1.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+};
+const pill = (cls, icon, text) => `<span class="pill ${cls}">${ICON[icon] || ''}${text}</span>`;
+document.querySelectorAll('[data-icon]').forEach(e => e.insertAdjacentHTML('afterbegin', ICON[e.dataset.icon]));
+
+/* ---------- SHA-256 (public domain, after Geraint Luff), runs anywhere incl. file:// ---------- */
+function sha256(str) {
+  const ascii = unescape(encodeURIComponent(str));
+  const rr = (v, a) => (v >>> a) | (v << (32 - a));
+  const maxWord = 2 ** 32; let i, j, result = '';
+  const words = []; const bitLen = ascii.length * 8;
+  let hash = sha256.h = sha256.h || []; const k = sha256.k = sha256.k || [];
+  let pc = k.length; const comp = {};
+  for (let c = 2; pc < 64; c++) {
+    if (!comp[c]) { for (i = 0; i < 313; i += c) comp[i] = c; hash[pc] = (c ** .5 * maxWord) | 0; k[pc++] = (c ** (1 / 3) * maxWord) | 0; }
+  }
+  let s = ascii + '\x80';
+  while (s.length % 64 - 56) s += '\x00';
+  for (i = 0; i < s.length; i++) { j = s.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  words[words.length] = (bitLen / maxWord) | 0; words[words.length] = bitLen;
+  for (j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16); const old = hash; hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      const t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i]
+        + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(t1 + t2) | 0].concat(hash); hash[4] = (hash[4] + t1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; result += (b < 16 ? '0' : '') + b.toString(16); }
+  return result;
+}
+window.__sha256 = sha256;
+const groupHex = h => h.match(/.{1,8}/g).join(' ');
+
+/* ---------- SVG helpers ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, x, y, s, attrs = {}) { const t = el('text', Object.assign({ x, y, 'font-family': 'Inter, sans-serif' }, attrs), parent); t.textContent = s; return t; }
+function bar(x, y, w, h, r = 4) { r = Math.min(r, w, h / 2); return `M${x},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h - r}A${r},${r} 0 0 1 ${x + w - r},${y + h}H${x}Z`; }
+const tip = $('#tip');
+function hover(node, html) {
+  node.style.cursor = 'default';
+  node.addEventListener('mousemove', e => { tip.innerHTML = html; tip.classList.add('on'); tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+  node.addEventListener('mouseleave', () => tip.classList.remove('on'));
+}
+
+/* ---------- slide 1 hash ---------- */
+const TITLE_REC = JSON.stringify({ drug: 'flunixin meglumine', dose: '500 mg', route: 'IV', site: 'left jugular', time: '10:14:46' });
+$('#titleHash').textContent = 'sha256 ' + groupHex(sha256(TITLE_REC));
+
+/* ---------- slide 4 ---------- */
+$('#nRulings').textContent = fmt(D.stats.rulings_total);
+$('#nIncidents').textContent = fmt(D.stats.incidents_total);
+$('#ratioFig').textContent = D.headline.ratio.toFixed(2) + '×';
+$('#ratioCap').textContent = `Trainers with an earlier drug ruling had a horse die the next year ${pct(D.headline.with_drug)} of the time, against ${pct(D.headline.without)} for everyone else. ${fmt(D.panel.trainer_years)} trainer-years, ${D.panel.years}.`;
+$('#fn4').textContent = `Only rulings dated before each year count toward that year. ${D.stats.dropped_leak} rulings that mention a death or necropsy were dropped. 95 of 100 drug tags were correct when read by hand.`;
+(function strata() {
+  const W = 760, rowH = 86, top = 18, lx = 0, px = 230, pw = 420, max = 0.13;
+  const rows = [{ band: 'All trainer-years', with_drug: D.headline.with_drug, without: D.headline.without, n_with: D.headline.n_with, n_without: D.headline.n_without, all: true }].concat(D.headline.strata);
+  const H = top + rows.length * rowH + 34;
+  const s = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Death rate by drug ruling and activity band' }, $('#chartStrata'));
+  const x = v => px + (v / max) * pw;
+  [0, .04, .08, .12].forEach(t => { el('line', { x1: x(t), x2: x(t), y1: top - 6, y2: H - 30, stroke: '#e7e0d0', 'stroke-width': 1 }, s); text(s, x(t), H - 10, Math.round(t * 100) + '%', { 'font-size': 13, fill: '#7d6248', 'text-anchor': 'middle' }); });
+  rows.forEach((r, i) => {
+    const y0 = top + i * rowH + 12;
+    if (i === 1) el('line', { x1: 0, x2: W, y1: y0 - 18, y2: y0 - 18, stroke: '#d9cfc0', 'stroke-width': 1 }, s);
+    text(s, lx, y0 + 27, r.band, { 'font-size': 16, fill: r.all ? '#0f0903' : '#39291c', 'font-weight': r.all ? 600 : 400 });
+    const g1 = el('path', { d: bar(px, y0, x(r.with_drug) - px, 22), fill: '#cc7c2c' }, s);
+    const g2 = el('path', { d: bar(px, y0 + 24, x(r.without) - px, 22), fill: '#c4b09a' }, s);
+    text(s, x(r.with_drug) + 8, y0 + 16, pct(r.with_drug), { 'font-size': 14, fill: '#0f0903', 'font-weight': 500 });
+    text(s, x(r.without) + 8, y0 + 40, pct(r.without), { 'font-size': 14, fill: '#39291c' });
+    text(s, W, y0 + 29, (r.with_drug / r.without).toFixed(1) + '×', { 'font-size': 15, fill: '#7d6248', 'text-anchor': 'end' });
+    hover(g1, `<b>${r.band}</b><br>Earlier drug ruling: ${pct(r.with_drug)} of ${fmt(r.n_with)} trainer-years`);
+    hover(g2, `<b>${r.band}</b><br>No drug ruling: ${pct(r.without)} of ${fmt(r.n_without)} trainer-years`);
+  });
+  text(s, W, 10, 'gap', { 'font-size': 12, fill: '#7d6248', 'text-anchor': 'end' });
+  const tb = document.createElement('table'); tb.className = 'sr';
+  tb.innerHTML = '<tr><th>Band</th><th>Earlier drug ruling</th><th>No drug ruling</th></tr>' + rows.map(r => `<tr><td>${r.band}</td><td>${pct(r.with_drug)}</td><td>${pct(r.without)}</td></tr>`).join('');
+  $('#chartStrata').appendChild(tb);
+})();
+
+/* ---------- slide 5 ---------- */
+const T = D.test;
+$('#topFig').textContent = pct(T.model_top10);
+$('#topCap').textContent = `of horse deaths in ${T.years} came from the 10% of trainers our model flagged before each year began. Flagging by last year's deaths caught ${pct(T.baseline_top10)}.`;
+$('#modelKv').innerHTML = `<dt>Ranking quality (AUC)</dt><dd>${T.model_auc.toFixed(2)} vs ${T.baseline_auc.toFixed(2)} for the baseline</dd>
+  <dt>Trained on</dt><dd>2011 to 2020, tuned on 2021 to 2022</dd>
+  <dt>Tested once on</dt><dd>${T.years}: ${fmt(T.trainer_years)} trainer-years, ${T.deaths} with a death</dd>
+  <dt>Lift over baseline</dt><dd>+${((T.model_top10 - T.baseline_top10) * 100).toFixed(1)} points, 95% interval ${(T.diff_ci[0] * 100).toFixed(1)} to ${(T.diff_ci[1] * 100).toFixed(1)}</dd>`;
+(function ci() {
+  const W = 780, H = 210, px = 190, pw = 520, max = .7;
+  const s = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Model vs baseline capture' }, $('#chartModel'));
+  const x = v => px + (v / max) * pw;
+  [0, .2, .4, .6].forEach(t => { el('line', { x1: x(t), x2: x(t), y1: 0, y2: H - 30, stroke: '#e7e0d0' }, s); text(s, x(t), H - 8, Math.round(t * 100) + '%', { 'font-size': 13, fill: '#7d6248', 'text-anchor': 'middle' }); });
+  [{ name: 'Our model', v: T.model_top10, ci: T.model_ci, c: '#cc7c2c', ink: '#0f0903' }, { name: "Last year's deaths", v: T.baseline_top10, ci: T.baseline_ci, c: '#c4b09a', ink: '#39291c' }].forEach((r, i) => {
+    const y = 22 + i * 76, h = 38, cy = y + h / 2;
+    text(s, 0, cy + 6, r.name, { 'font-size': 17, fill: r.ink, 'font-weight': i ? 400 : 600 });
+    const b = el('path', { d: bar(px, y, x(r.v) - px, h), fill: r.c }, s);
+    el('line', { x1: x(r.ci[0]), x2: x(r.ci[1]), y1: cy, y2: cy, stroke: '#39291c', 'stroke-width': 1.5 }, s);
+    [r.ci[0], r.ci[1]].forEach(v => el('line', { x1: x(v), x2: x(v), y1: cy - 7, y2: cy + 7, stroke: '#39291c', 'stroke-width': 1.5 }, s));
+    text(s, x(r.ci[1]) + 12, cy + 6, pct(r.v), { 'font-size': 18, fill: r.ink, 'font-weight': 600 });
+    hover(b, `<b>${r.name}</b><br>${pct(r.v)} of test-year deaths in its top 10%<br>95% interval ${pct(r.ci[0])} to ${pct(r.ci[1])}`);
+  });
+})();
+
+/* ---------- demo: parser ---------- */
+const NUM = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+function words2num(s) {
+  const toks = s.split(/\s+/).filter(Boolean), out = [];
+  let cur = null, total = 0, dec = null;
+  const flush = () => { if (cur !== null || total) { out.push(String(total + (cur || 0)) + (dec ? '.' + dec : '')); } cur = null; total = 0; dec = null; };
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i];
+    if (dec !== null && t in NUM && NUM[t] < 10) { dec += NUM[t]; continue; }
+    if (t in NUM) { cur = (cur || 0) + NUM[t]; continue; }
+    if (t === 'hundred' && cur !== null) { cur *= 100; continue; }
+    if (t === 'thousand' && cur !== null) { total += cur * 1000; cur = 0; continue; }
+    if (t === 'and' && cur !== null && toks[i + 1] in NUM) continue;
+    if (t === 'point' && (cur !== null || total)) { dec = ''; continue; }
+    flush(); out.push(t);
+  }
+  flush();
+  return out.join(' ');
+}
+const DRUGS = [
+  [/\bflunix\w*|\bbanamine\b/, 'flunixin', 'Flunixin meglumine'],
+  [/\bphenylbutazone\b|\bbute\b/, 'phenylbutazone', 'Phenylbutazone'],
+  [/\bfurosemide\b|\blasix\b|\bsalix\b/, 'furosemide', 'Furosemide'],
+  [/\bdexamethasone\b|\bdex\b|\bazium\b/, 'dexamethasone', 'Dexamethasone'],
+  [/\btriamcinolone\b|\bvetalog\b/, 'triamcinolone', 'Triamcinolone acetonide'],
+  [/\bmethylprednisolone\b|\bdepo ?medrol\b/, 'methylprednisolone', 'Methylprednisolone acetate'],
+  [/\bbetamethasone\b/, 'betamethasone', 'Betamethasone'],
+  [/\bfirocoxib\b|\bequioxx\b/, 'firocoxib', 'Firocoxib'],
+  [/\bketoprofen\b|\bketofen\b/, 'ketoprofen', 'Ketoprofen'],
+  [/\bxylazine\b/, 'xylazine', 'Xylazine'],
+  [/\bdetomidine\b|\bdormosedan\b/, 'detomidine', 'Detomidine'],
+  [/\bbutorphanol\b|\btorbugesic\b/, 'butorphanol', 'Butorphanol'],
+  [/\bacepromazine\b|\bace\b/, 'acepromazine', 'Acepromazine'],
+  [/\bhyaluron\w*|\blegend\b/, 'hyaluronate', 'Sodium hyaluronate'],
+  [/\badequan\b|\bpsgag\b/, 'psgag', 'Polysulfated glycosaminoglycan'],
+  [/\bomeprazole\b|\bgastrogard\b/, 'omeprazole', 'Omeprazole'],
+  [/\bceftiofur\b|\bexcede\b|\bnaxcel\b/, 'ceftiofur', 'Ceftiofur'],
+  [/\bpenicillin\b/, 'penicillin', 'Penicillin G'],
+  [/\bgentamicin\b/, 'gentamicin', 'Gentamicin'],
+  [/\bclenbuterol\b|\bventipulmin\b/, 'clenbuterol', 'Clenbuterol']
+];
+const ROUTES = [[/\b(iv|i v|intravenous(ly)?|in the vein)\b/, 'IV'], [/\b(im|i m|intramuscular(ly)?|in the muscle)\b/, 'IM'], [/\bintra ?articular(ly)?\b|\bjoint injection\b|\bin the joint\b/, 'Intra-articular'], [/\b(sub ?q|sq|subcutaneous(ly)?)\b/, 'Subcutaneous'], [/\b(oral(ly)?|po|by mouth|paste)\b/, 'Oral'], [/\bnebuli[sz]ed\b/, 'Nebulized'], [/\btopical(ly)?\b/, 'Topical']];
+const SITES = /\b(left front|right front|left hind|right hind|left|right|lf|rf|lh|rh)?\s*(jugular|neck|hock|fetlock|knee|carpus|stifle|coffin joint|hip|shoulder|pectoral|hamstring)\b/;
+const UNITS = { mg: 'mg', mgs: 'mg', milligram: 'mg', milligrams: 'mg', g: 'g', gram: 'g', grams: 'g', gm: 'g', mcg: 'mcg', microgram: 'mcg', micrograms: 'mcg', ml: 'mL', mls: 'mL', milliliter: 'mL', milliliters: 'mL', millilitre: 'mL', millilitres: 'mL', cc: 'mL', ccs: 'mL', cs: 'mL', unit: 'units', units: 'units', iu: 'units' };
+function parse(raw) {
+  let s = ' ' + raw.toLowerCase().replace(/i'm/g, 'i am').replace(/[’']/g, '').replace(/[,;:!?"()]/g, ' ').replace(/-/g, ' ').replace(/(?<!\d)\.|\.(?!\d)/g, ' ') + ' ';
+  s = words2num(s);
+  const out = { drug: null, dose: null, route: null, site: null };
+  for (const [re, key, name] of DRUGS) if (re.test(s)) { out.drug = { key, name }; break; }
+  const m = s.match(/(\d+(?:\.\d+)?)\s*(mg|mgs|milligrams?|grams?|gm|g|mcg|micrograms?|mls?|milliliters?|millilitres?|ccs?|cs|units?|iu)\b/);
+  if (m) out.dose = { value: parseFloat(m[1]), unit: UNITS[m[2]] || m[2] };
+  for (const [re, name] of ROUTES) if (re.test(s)) { out.route = name; break; }
+  const st = s.match(SITES);
+  if (st) { const side = { lf: 'left front', rf: 'right front', lh: 'left hind', rh: 'right hind' }[st[1]] || st[1]; out.site = ((side ? side + ' ' : '') + st[2]).replace(/^./, c => c.toUpperCase()); }
+  return out;
+}
+const doseStr = d => d ? `${d.value % 1 ? d.value : fmt(d.value)} ${d.unit}` : null;
+
+/* ---------- demo: state ---------- */
+const DEFAULT_LINE = 'Flunixin, five hundred milligrams, IV, left jugular.';
+const SEEN = { drug: { key: 'flunixin', name: 'Flunixin meglumine' }, conc: 50, ml: 10, route: 'IV', site: 'Left jugular', time: '10:14:46' };
+const demo = { step: 0, line: DEFAULT_LINE, heard: parse(DEFAULT_LINE), custom: false, sealedHash: null, sealedJson: null };
+const STEP_TEXT = ['Ready. Press → or say a treatment.', 'The vet says it out loud.', 'The camera reads the vial and the syringe.', 'The camera sees the injection.', 'The vet signs. The record is sealed.', 'Someone edits the dose afterward.'];
+
+function judge() {
+  const h = demo.heard, st = demo.step, f = {};
+  const seenLabel = st >= 2, seenInj = st >= 3;
+  // drug
+  if (seenLabel && h.drug) f.drug = h.drug.key === SEEN.drug.key ? { v: SEEN.drug.name, s: 'ok' } : { v: h.drug.name, s: 'bad', why: `Heard ${h.drug.name.toLowerCase()}, label says ${SEEN.drug.name.toLowerCase()}` };
+  else if (seenLabel) f.drug = { v: SEEN.drug.name, s: 'seen' };
+  else if (st >= 1 && h.drug) f.drug = { v: h.drug.name, s: 'heard' };
+  // dose
+  const seenMg = SEEN.conc * SEEN.ml;
+  if (st >= 1 && h.dose) {
+    let mg = h.dose.unit === 'mg' ? h.dose.value : h.dose.unit === 'g' ? h.dose.value * 1000 : h.dose.unit === 'mL' ? h.dose.value * SEEN.conc : null;
+    if (seenLabel) {
+      if (h.drug && h.drug.key !== SEEN.drug.key) f.dose = { v: doseStr(h.dose), s: 'bad', why: 'Drug does not match the label' };
+      else if (mg !== null && Math.abs(mg - seenMg) < 0.5) f.dose = { v: fmt(seenMg) + ' mg', s: 'ok', why: `${SEEN.conc} mg/mL × ${SEEN.ml} mL drawn = ${seenMg} mg` };
+      else f.dose = { v: doseStr(h.dose), s: 'bad', why: `Heard ${doseStr(h.dose)}, syringe holds ${SEEN.ml} mL = ${seenMg} mg` };
+    } else f.dose = { v: doseStr(h.dose), s: 'heard' };
+  } else if (seenLabel) f.dose = { v: fmt(seenMg) + ' mg', s: 'seen' };
+  // route + site
+  for (const key of ['route', 'site']) {
+    const hv = st >= 1 ? h[key] : null, sv = SEEN[key];
+    if (seenInj && hv) f[key] = hv.toLowerCase() === sv.toLowerCase() ? { v: sv, s: 'ok' } : { v: hv, s: 'bad', why: `Heard ${hv.toLowerCase()}, camera saw ${sv.toLowerCase()}` };
+    else if (seenInj) f[key] = { v: sv, s: 'seen' };
+    else if (hv) f[key] = { v: hv, s: 'heard' };
+  }
+  if (seenInj) f.time = { v: SEEN.time + ' today', s: 'ok', why: 'Plunger down, frame 10:14:46' };
+  if (st >= 1) { f.horse = { v: 'Quiet Ledger', s: 'set' }; f.vet = { v: 'Dr. A. Rivera', s: 'set' }; }
+  return f;
+}
+function recordJson(f, doseOverride) {
+  return JSON.stringify({ horse: 'Quiet Ledger', vet: 'Dr. A. Rivera', bay: 'Barn 12, Bay 3', drug: f.drug && f.drug.v, dose: doseOverride || (f.dose && f.dose.v), route: f.route && f.route.v, site: f.site && f.site.v, administered: SEEN.time, evidence: ['audio 00:02 to 00:05', 'frame 10:14:31 label', 'frame 10:14:46 plunger'] });
+}
+const CHIP = {
+  ok: why => pill('ok', 'check', 'Heard + seen') ,
+  heard: () => pill('info', 'ear', 'Heard only'),
+  seen: () => pill('wait', 'ear', 'Seen only'),
+  bad: () => pill('bad', 'alert', 'Mismatch'),
+  set: () => pill('wait', 'lock', 'Signed in')
+};
+const FIELDS = [['horse', 'Horse'], ['vet', 'Attending vet'], ['drug', 'Drug'], ['dose', 'Dose'], ['route', 'Route'], ['site', 'Site'], ['time', 'Administered']];
+let lastShown = {};
+function renderRecord() {
+  const st = demo.step, f = judge();
+  $('#recStep').innerHTML = `<b>Step ${st} of 5</b> &middot; ${STEP_TEXT[st]}`;
+  $('#cam').classList.toggle('idle', st === 0);
+  $('#camClock').textContent = ['10:14:20', '10:14:28', '10:14:31', '10:14:46', '10:15:02', '10:15:02'][st];
+  $('#detVial').classList.toggle('on', st >= 2);
+  $('#detSyr').classList.toggle('on', st >= 2);
+  $('#detSite').classList.toggle('on', st >= 3);
+  $('#wave').innerHTML = (st >= 1 ? [4, 9, 6, 12, 7, 10, 5, 8, 3, 6] : [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]).map(h => `<i style="height:${h}px"></i>`).join('');
+  // transcript
+  const rows = [];
+  if (st >= 1) rows.push(['00:02', 'h', 'Heard', `“${demo.line.replace(/\.$/, '')}.”`]);
+  if (st >= 2) rows.push(['00:04', 's', 'Seen', `Vial label read: flunixin meglumine, 50 mg/mL. Syringe drawn to ${SEEN.ml} mL.`]);
+  if (st >= 3) rows.push(['00:18', 's', 'Seen', 'Needle in at the left jugular. Plunger down at 10:14:46.']);
+  const prevRows = renderRecord.rows || 0; renderRecord.rows = rows.length;
+  $('#tRows').innerHTML = rows.length ? rows.map((r, i) => `<div class="trow${i >= prevRows ? ' new' : ''}"><span class="t">${r[0]}</span><span class="who ${r[1]}">${r[2]}</span><span>${r[3]}</span></div>`).join('') : '<div class="empty">Nothing recorded yet. Press →, or type what a vet would say below.</div>';
+  // fields
+  const html = FIELDS.map(([k, label]) => {
+    const x = f[k]; let v = x ? x.v : '\u00b7';
+    if (k === 'dose' && st >= 5 && x) v = `<s>${x.v}</s>250 mg`;
+    const chip = x ? (st >= 5 && k === 'dose' ? pill('bad', 'alert', 'Edited after seal') : CHIP[x.s]()) : '';
+    const title = x && x.why ? ` data-why="${x.why}"` : '';
+    const changed = x && lastShown[k] !== (x.v + x.s);
+    const note = x && x.why && (x.s === 'bad' || k === 'dose') && st < 5 ? `<small class="fwhy ${x.s}">${x.why}</small>` : '';
+    return `<div class="frow${changed ? ' flash' : ''}"${title}><span class="k">${label}</span><span class="v${x ? '' : ' empty'}">${v}${note}</span><span>${chip}</span></div>`;
+  }).join('');
+  $('#fields').innerHTML = html;
+  lastShown = {}; for (const k in f) lastShown[k] = f[k].v + f[k].s;
+  document.querySelectorAll('#fields .frow[data-why]').forEach(r => hover(r, r.dataset.why));
+  // status
+  const vals = FIELDS.slice(2).map(([k]) => f[k]);
+  const anyBad = vals.some(x => x && x.s === 'bad');
+  const allOk = vals.every(x => x && x.s === 'ok');
+  if (st >= 4 && allOk && !demo.sealedHash) { demo.sealedJson = recordJson(f); demo.sealedHash = sha256(demo.sealedJson); }
+  let status;
+  if (st >= 5) status = pill('bad', 'alert', 'Changed after sealing');
+  else if (st >= 4 && demo.sealedHash) status = pill('ok', 'lock', 'Sealed');
+  else if (anyBad) status = pill('bad', 'alert', 'Hold for vet review');
+  else if (allOk) status = pill('ok', 'check', 'Ready to sign');
+  else if (st === 0) status = pill('wait', 'clock', 'Waiting');
+  else status = pill('rust', 'clock', 'Recording');
+  $('#recStatus').innerHTML = status;
+  // seal box
+  const sb = $('#sealbox');
+  if (st < 4) {
+    sb.innerHTML = `<button class="sealbtn" id="sealBtn" ${allOk ? '' : 'disabled'}>${allOk ? 'Vet signs and seals' : anyBad ? 'Resolve the mismatch before signing' : 'Vet signs and seals'}</button>`;
+    $('#sealBtn').onclick = e => { e.currentTarget.blur(); setStep(4); };
+  } else if (!allOk) {
+    sb.innerHTML = `<div class="tamper">Cannot seal. A field the vet said does not match what the camera saw. The vet reviews it first.</div>`;
+  } else {
+    if (st === 4) {
+      sb.innerHTML = `<div class="hashblock"><div class="lbl"><span>SHA-256 of the signed record</span><span>sealed 10:15:02</span></div>${groupHex(demo.sealedHash)}</div>
+        <button class="sealbtn" id="tamperBtn" style="margin-top:12px;border-color:var(--line-2);color:var(--ink-2)">Try changing the dose to 250 mg</button>`;
+      $('#tamperBtn').onclick = e => { e.currentTarget.blur(); setStep(5); };
+    } else {
+      const h2 = sha256(recordJson(f, '250 mg'));
+      sb.innerHTML = `<div class="hashblock"><div class="lbl"><span>Sealed</span><span>10:15:02</span></div>${groupHex(demo.sealedHash)}</div>
+        <div class="hashblock broken" style="margin-top:10px"><div class="lbl"><span>After the edit</span><span>does not match</span></div>${groupHex(h2)}</div>
+        <div class="tamper">This record changed after it was sealed. The sealed version is kept and the edit is logged.</div>`;
+    }
+  }
+}
+function applyLine(line) {
+  if (!line.trim()) return;
+  demo.line = line.trim(); demo.heard = parse(demo.line); demo.custom = true; demo.sealedHash = null;
+  setStep(Math.max(1, Math.min(demo.step, 3)));
+}
+$('#say').addEventListener('keydown', e => { if (e.key === 'Enter') { applyLine(e.target.value); e.target.blur(); } });
+
+/* mic, via the browser's speech recognition (Chrome) */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micBtn = $('#micBtn');
+if (!SR) micBtn.style.display = 'none';
+let rec = null;
+micBtn.onclick = e => {
+  e.currentTarget.blur();
+  if (rec) { rec.stop(); return; }
+  rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true;
+  micBtn.textContent = 'Listening'; micBtn.classList.add('on');
+  rec.onresult = ev => { const r = ev.results[ev.results.length - 1]; $('#say').value = r[0].transcript; if (r.isFinal) applyLine(r[0].transcript); };
+  rec.onerror = ev => { $('#say').value = ''; $('#say').placeholder = ev.error === 'not-allowed' ? 'Mic blocked here. Open on localhost in Chrome, or type.' : 'Mic error: ' + ev.error + '. Type instead.'; };
+  rec.onend = () => { rec = null; micBtn.textContent = 'Speak'; micBtn.classList.remove('on'); };
+  rec.start();
+};
+/* live camera: shows the real feed; extraction stays scripted and says so */
+let stream = null;
+$('#camBtn').onclick = async e => {
+  const b = e.currentTarget; b.blur();
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; $('#cam').classList.remove('live'); b.classList.remove('on'); b.textContent = 'Live camera'; $('#camLabel').textContent = 'STAGED FRAME'; return; }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    $('#camVideo').srcObject = stream; $('#cam').classList.add('live'); b.classList.add('on'); b.textContent = 'Stop camera'; $('#camLabel').textContent = 'LIVE FEED · LABEL READS SCRIPTED';
+  } catch (err) { b.textContent = 'Camera blocked'; }
+};
+
+/* ---------- demo 2: the check ---------- */
+const WINDOW_H = { flunixin: 48, phenylbutazone: 48, ketoprofen: 48, firocoxib: 48, dexamethasone: 72, triamcinolone: 336, methylprednisolone: 336, betamethasone: 336 };
+function renderCheck() {
+  const st = sChk.step;
+  const drugKey = demo.heard.drug ? demo.heard.drug.key : 'flunixin';
+  const drugName = demo.heard.drug ? demo.heard.drug.name : 'Flunixin meglumine';
+  const win = WINDOW_H[drugKey] || 24;
+  const now = new Date();
+  const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 10, 14, 46);
+  const race = new Date(t0.getTime()); race.setDate(race.getDate() + 1); race.setHours(13, 15, 0, 0);
+  const clear = new Date(t0.getTime() + win * 3600e3);
+  const day = d => d.toLocaleDateString('en-US', { weekday: 'short' });
+  const tm = d => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const gap = (race - t0) / 3600e3;
+  const ok = gap >= win;
+  $('#chkStep').innerHTML = `<b>Step ${st} of 2</b> &middot; ${['The horse is entered for tomorrow.', 'The rule runs on the sealed record.', 'The model says where to look first.'][st]}`;
+  $('#entryKv').innerHTML = `<dt>Horse</dt><dd>Quiet Ledger</dd><dt>Treatment</dt><dd>${drugName}, ${day(t0)} ${tm(t0)}, sealed</dd><dt>Entered</dt><dd>Race 4, ${day(race)} ${tm(race)}</dd><dt>Example window</dt><dd>${win} h after ${drugName.split(' ')[0].toLowerCase()}</dd>`;
+  // timeline chart
+  const host = $('#chartWindow'); host.innerHTML = '';
+  const W = 620, H = 120, px = 10, span = Math.max(win, gap) * 1.2, pw = W - 20;
+  const x = h => px + (h / span) * pw;
+  const s = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Stand-down window timeline' }, host);
+  el('rect', { x: x(0), y: 34, width: x(win) - x(0), height: 30, fill: '#f6e2d3' }, s);
+  text(s, x(0) + 8, 54, `Example stand-down, ${win} h`, { 'font-size': 13, fill: '#7c4b18', 'font-weight': 500 });
+  el('line', { x1: px, x2: W - 10, y1: 64, y2: 64, stroke: '#d9cfc0' }, s);
+  for (let h = 0; h <= span; h += (span > 120 ? 48 : 12)) { el('line', { x1: x(h), x2: x(h), y1: 64, y2: 69, stroke: '#d9cfc0' }, s); }
+  const mark = (h, color, label, sub, anchor) => {
+    el('line', { x1: x(h), x2: x(h), y1: 24, y2: 74, stroke: color, 'stroke-width': 2 }, s);
+    text(s, x(h), 92, label, { 'font-size': 13, fill: '#0f0903', 'font-weight': 500, 'text-anchor': anchor });
+    text(s, x(h), 109, sub, { 'font-size': 12, fill: '#7d6248', 'text-anchor': anchor });
+  };
+  mark(0, '#39291c', 'Treated', `${day(t0)} ${tm(t0)}`, 'start');
+  if (st >= 1) {
+    mark(gap, ok ? '#488439' : '#b0443a', 'Race 4', `${day(race)} ${tm(race)}`, 'middle');
+    mark(win, '#488439', 'Clear', `${day(clear)} ${tm(clear)}`, 'end');
+  }
+  const v = $('#verdict'), why = $('#why');
+  v.innerHTML = ok ? `${pill('ok', 'check', 'Cleared')}<span class="big ok">Cleared to race</span>` : `${pill('bad', 'alert', 'Not cleared')}<span class="big bad">Not cleared for Race 4</span>`;
+  why.textContent = ok ? `The race is ${Math.round(gap)} h after treatment, outside the ${win} h example window.` : `The race is ${Math.round(gap)} h after treatment, inside the ${win} h example window. Flag goes to the trainer and the vet before entry closes, not after a positive test.`;
+  v.classList.toggle('on', st >= 1); why.classList.toggle('on', st >= 1);
+  $('#trainerPanel').classList.toggle('on', st >= 2);
+}
+(function trainer() {
+  const ex = D.examples[0];
+  $('#exPct').textContent = ex.pct.toFixed(1);
+  $('#exWho').innerHTML = `percentile for trainer <span class="mono">${ex.id}</span> going into ${ex.year}.`;
+  $('#exNote').textContent = ex.note + ' A priority list for review, not a verdict. Names are withheld.';
+  const W = 620, H = 150, y0 = 2019, y1 = ex.year;
+  const s = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Trainer record timeline' }, $('#chartTimeline'));
+  const x = y => 20 + ((y - y0) / (y1 + 1 - y0)) * (W - 40);
+  el('line', { x1: 20, x2: W - 20, y1: 96, y2: 96, stroke: '#d9cfc0' }, s);
+  for (let y = y0; y <= y1; y++) { text(s, x(y) + (x(y + 1) - x(y)) / 2, 120, y, { 'font-size': 13, fill: '#7d6248', 'text-anchor': 'middle' }); el('line', { x1: x(y), x2: x(y), y1: 92, y2: 100, stroke: '#d9cfc0' }, s); }
+  const fx = x(y1);
+  el('line', { x1: fx, x2: fx, y1: 14, y2: 104, stroke: '#7c4b18', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, s);
+  text(s, fx - 8, 22, `Flagged, Jan 1 ${y1}`, { 'font-size': 12, fill: '#7c4b18', 'text-anchor': 'end', 'font-weight': 500 });
+  const stack = {};
+  ex.events.filter(e => e.year >= y0).forEach(e => {
+    const n = stack[e.year] = (stack[e.year] || 0) + 1;
+    const cx = x(e.year) + (x(e.year + 1) - x(e.year)) / 2, cy = 96 - n * 18;
+    const node = e.kind === 'drug'
+      ? el('circle', { cx, cy, r: 6, fill: '#f7f3ee', stroke: '#cc7c2c', 'stroke-width': 2.5 }, s)
+      : el('circle', { cx, cy, r: 6, fill: '#151515' }, s);
+    hover(node, `${e.year}: ${e.kind === 'drug' ? 'drug ruling, ' + e.label : 'horse death'}`);
+  });
+  const lg = el('g', { transform: `translate(20 ${H - 6})` }, s);
+  el('circle', { cx: 6, cy: -4, r: 5, fill: '#f7f3ee', stroke: '#cc7c2c', 'stroke-width': 2.5 }, lg); text(lg, 16, 0, 'Drug ruling', { 'font-size': 12, fill: '#39291c' });
+  el('circle', { cx: 110, cy: -4, r: 5, fill: '#151515' }, lg); text(lg, 120, 0, 'Horse death', { 'font-size': 12, fill: '#39291c' });
+})();
+
+/* ---------- close + appendix ---------- */
+$('#cl1').textContent = D.headline.ratio.toFixed(2) + '×';
+$('#cl2').textContent = pct(T.model_top10);
+(function yearly() {
+  const Y = D.yearly, W = 1400, H = 520, px = 60, py = 20, pw = W - px - 40, ph = H - py - 50, ymax = 3;
+  const s = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Deaths per 1,000 starts by year' }, $('#chartYearly'));
+  const x = y => px + ((y - Y[0].year) / (Y[Y.length - 1].year - Y[0].year)) * pw;
+  const yv = v => py + ph - (v / ymax) * ph;
+  [0, 1, 2, 3].forEach(t => { el('line', { x1: px, x2: px + pw, y1: yv(t), y2: yv(t), stroke: '#e7e0d0' }, s); text(s, px - 14, yv(t) + 5, t.toFixed(1), { 'font-size': 13, fill: '#7d6248', 'text-anchor': 'end' }); });
+  Y.forEach(r => text(s, x(r.year), H - 18, r.year, { 'font-size': 13, fill: '#7d6248', 'text-anchor': 'middle' }));
+  const hx = x(2022.5);
+  el('line', { x1: hx, x2: hx, y1: py, y2: py + ph, stroke: '#c4b09a', 'stroke-dasharray': '4 4' }, s);
+  text(s, hx + 8, py + 14, 'HISA safety rules begin, July 2022', { 'font-size': 13, fill: '#7d6248' });
+  el('path', { d: Y.map((r, i) => (i ? 'L' : 'M') + x(r.year) + ',' + yv(r.per_1000)).join(''), fill: 'none', stroke: '#cc7c2c', 'stroke-width': 2, 'stroke-linejoin': 'round' }, s);
+  [Y[0], Y[Y.length - 1]].forEach((r, i) => { el('circle', { cx: x(r.year), cy: yv(r.per_1000), r: 4, fill: '#cc7c2c', stroke: '#f7f3ee', 'stroke-width': 2 }, s); text(s, x(r.year) + (i ? 10 : -10), yv(r.per_1000) - 10, r.per_1000.toFixed(2), { 'font-size': 14, fill: '#0f0903', 'font-weight': 600, 'text-anchor': i ? 'start' : 'end' }); });
+  const cross = el('line', { y1: py, y2: py + ph, stroke: '#39291c', 'stroke-width': 1, opacity: 0 }, s);
+  const dot = el('circle', { r: 5, fill: '#cc7c2c', stroke: '#f7f3ee', 'stroke-width': 2, opacity: 0 }, s);
+  const hit = el('rect', { x: px, y: py, width: pw, height: ph, fill: 'transparent' }, s);
+  hit.addEventListener('mousemove', e => {
+    const b = s.getBoundingClientRect(), mx = (e.clientX - b.left) * (W / b.width);
+    const r = Y.reduce((a, c) => Math.abs(x(c.year) - mx) < Math.abs(x(a.year) - mx) ? c : a);
+    cross.setAttribute('x1', x(r.year)); cross.setAttribute('x2', x(r.year)); cross.setAttribute('opacity', .35);
+    dot.setAttribute('cx', x(r.year)); dot.setAttribute('cy', yv(r.per_1000)); dot.setAttribute('opacity', 1);
+    tip.innerHTML = `<b>${r.year}</b><br>${r.per_1000.toFixed(2)} per 1,000 starts<br>${r.deaths} deaths, ${fmt(r.starts)} starts`;
+    tip.classList.add('on'); tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+  });
+  hit.addEventListener('mouseleave', () => { tip.classList.remove('on'); cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); });
+})();
+(function tables() {
+  $('#tblTop').innerHTML = '<tr><th class="num">Rank</th><th>Trainer</th><th class="num">Percentile</th><th class="num">Drug rulings before 2025</th><th class="num">Deaths, 3 prior yrs</th><th>Death in 2025</th></tr>' +
+    D.top20.map(r => `<tr><td class="num">${r.rank}</td><td class="id">${r.id}</td><td class="num">${r.pct.toFixed(1)}</td><td class="num">${r.drug_all}</td><td class="num">${r.deaths_3y}</td><td>${r.died_this_year ? 'Yes' : 'No'}</td></tr>`).join('');
+  const died = D.top20.filter(r => r.died_this_year).length;
+  $('#topNote').textContent = `${died} of these 20 had a horse die in 2025. The base rate for all trainers in the test years was ${pct(T.base_rate)}. Codes are a keyed hash of the name, and the key stays off GitHub, so no one can trace a code back to a trainer.`;
+  $('#tblAbl').innerHTML = '<tr><th>Inputs</th><th class="num">AUC</th><th class="num">Top 10% catch</th></tr>' + D.ablation.map(r => `<tr><td>${r.features}</td><td class="num">${r.auc.toFixed(2)}</td><td class="num">${pct(r.top10)}</td></tr>`).join('');
+  $('#hcNote').textContent = `We read ${D.handcheck.sampled} randomly sampled drug-tagged rulings one by one: ${D.handcheck.correct} were horse medication. ${D.handcheck.misses} ${D.handcheck.lasix_timing} of the 100 were a horse not getting its Lasix shot on time.`;
+})();
+
+/* ---------- deck engine ---------- */
+const slides = [...document.querySelectorAll('.slide')];
+const mainCount = slides.filter(s => !s.dataset.apx).length;
+const sRec = { step: 0, max: 5 }, sChk = { step: 0, max: 2 };
+const stepper = { sRecord: sRec, sCheck: sChk };
+const render = { sRecord: () => { demo.step = sRec.step; renderRecord(); }, sCheck: renderCheck };
+let cur = 0;
+function setStep(n) { const s = stepper[slides[cur].id]; if (!s) return; s.step = Math.max(0, Math.min(s.max, n)); render[slides[cur].id](); chrome(); }
+function go(i, fromEnd) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides[cur].classList.remove('active'); cur = i; slides[cur].classList.add('active');
+  const s = stepper[slides[cur].id];
+  if (s && fromEnd) s.step = s.max;
+  if (s) render[slides[cur].id]();
+  history.replaceState(null, '', '#' + (cur + 1));
+  chrome();
+}
+function next() { const s = stepper[slides[cur].id]; if (s && s.step < s.max) setStep(s.step + 1); else go(cur + 1); hideHint(); }
+function prev() { const s = stepper[slides[cur].id]; if (s && s.step > 0) setStep(s.step - 1); else go(cur - 1, true); }
+function chrome() {
+  const sl = slides[cur];
+  $('#foot > span').style.visibility = cur === 0 ? 'hidden' : 'visible';
+  $('#count').textContent = sl.dataset.apx || `${String(cur + 1).padStart(2, '0')} / ${String(mainCount).padStart(2, '0')}`;
+  $('#progress').style.width = Math.min(100, ((cur + 1) / mainCount) * 100) + '%';
+  const s = stepper[sl.id];
+  $('#steps').innerHTML = s ? Array.from({ length: s.max + 1 }, (_, k) => `<i class="${k <= s.step ? 'on' : ''}" data-k="${k}"></i>`).join('') : '';
+  document.querySelectorAll('#steps i').forEach(d => d.onclick = () => setStep(+d.dataset.k));
+  $('#notesText').textContent = sl.querySelector('.notes').textContent;
+  updatePresenter();
+}
+function hideHint() { const h = $('#hint'); if (h) h.style.opacity = 0; }
+
+/* scale the 1600x900 stage to the window */
+function fit() {
+  const st = $('#stage'), k = Math.min(innerWidth / 1600, innerHeight / 900);
+  st.style.transform = `scale(${k})`;
+  st.style.left = ((innerWidth - 1600 * k) / 2) + 'px';
+  st.style.top = ((innerHeight - 900 * k) / 2) + 'px';
+}
+addEventListener('resize', fit); fit();
+
+/* overview */
+function toggleOverview(force) {
+  const ov = $('#overview'), open = force ?? !ov.classList.contains('open');
+  if (open) {
+    $('#ovGrid').innerHTML = slides.map((s, i) => `<button class="tile${i === cur ? ' cur' : ''}" data-i="${i}"><small>${s.dataset.apx || 'Slide ' + (i + 1)}</small><span>${s.dataset.title}</span></button>`).join('');
+    document.querySelectorAll('#ovGrid .tile').forEach(t => t.onclick = () => { go(+t.dataset.i); toggleOverview(false); });
+  }
+  ov.classList.toggle('open', open);
+}
+
+/* presenter window: an about:blank popup, so it shares this page's origin even from file:// */
+let pw = null, t0 = null;
+function openPresenter() {
+  if (pw && !pw.closed) { pw.focus(); return; }
+  pw = window.open('', 'presenter', 'width=980,height=720');
+  if (!pw) return;
+  t0 = Date.now();
+  pw.document.write(`<!DOCTYPE html><title>Presenter</title><style>
+    body{margin:0;background:#151515;color:#f7f3ee;font:16px/1.5 Inter,system-ui,sans-serif;padding:28px 36px}
+    .top{display:flex;justify-content:space-between;align-items:center;color:#a8957f;font-size:14px}
+    #timer{font:500 28px ui-monospace,Menlo,monospace;color:#f7f3ee}
+    h1{font:400 34px/1.2 Merriweather,Georgia,serif;margin:18px 0 6px}
+    #step{color:#cc7c2c;font-size:15px;min-height:22px}
+    #n{font-size:24px;line-height:1.55;margin-top:22px;color:#f1e9dd;max-width:880px}
+    .next{margin-top:28px;padding-top:16px;border-top:1px solid #39291c;color:#a8957f;font-size:15px}
+    .btns{position:fixed;bottom:24px;right:36px;display:flex;gap:10px}
+    button{background:#39291c;color:#f7f3ee;border:0;border-radius:4px;padding:10px 18px;font-size:15px;cursor:pointer}
+  </style><div class="top"><span id="pos"></span><span id="timer">00:00</span></div><h1 id="t"></h1><div id="step"></div><div id="n"></div><div class="next">Next: <span id="nx"></span></div>
+  <div class="btns"><button id="rs">Reset timer</button><button id="pv">← Back</button><button id="nv">Next →</button></div>`);
+  pw.document.close();
+  const d = pw.document;
+  d.getElementById('pv').onclick = () => prev();
+  d.getElementById('nv').onclick = () => next();
+  d.getElementById('rs').onclick = () => { t0 = Date.now(); };
+  d.addEventListener('keydown', e => onKey(e));
+  const tick = () => { if (!pw || pw.closed) return; const s = Math.floor((Date.now() - t0) / 1000); d.getElementById('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); setTimeout(tick, 500); };
+  tick(); updatePresenter();
+}
+function updatePresenter() {
+  if (!pw || pw.closed) return;
+  const d = pw.document, sl = slides[cur], s = stepper[sl.id];
+  d.getElementById('pos').textContent = sl.dataset.apx ? 'Appendix ' + sl.dataset.apx : `Slide ${cur + 1} of ${mainCount}`;
+  d.getElementById('t').textContent = sl.dataset.title;
+  d.getElementById('step').textContent = s ? `Demo step ${s.step} of ${s.max}` : '';
+  d.getElementById('n').textContent = sl.querySelector('.notes').textContent;
+  d.getElementById('nx').textContent = s && s.step < s.max ? 'next demo step' : (slides[cur + 1] ? slides[cur + 1].dataset.title : 'End');
+}
+
+/* keys: arrows, space and page keys cover clickers */
+function onKey(e) {
+  const k = e.key, tg = e.target;
+  if (tg && tg.matches && tg.matches('input,textarea')) { if (k === 'Escape') tg.blur(); return; }
+  if ((k === ' ' || k === 'Enter') && tg && tg.matches && tg.matches('button')) return;
+  if (['ArrowRight', 'PageDown', ' ', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(mainCount - 1);
+  else if (k === 'n' || k === 'N') $('#notes').classList.toggle('open');
+  else if (k === 'o' || k === 'O') toggleOverview();
+  else if (k === 'Escape') { toggleOverview(false); $('#notes').classList.remove('open'); }
+  else if (k === 'p' || k === 'P') openPresenter();
+  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if (k === 'r' || k === 'R') { demo.line = DEFAULT_LINE; demo.heard = parse(DEFAULT_LINE); demo.custom = false; demo.sealedHash = null; $('#say').value = ''; sRec.step = 0; sChk.step = 0; const id = slides[cur].id; if (render[id]) render[id](); chrome(); }
+  else if (/^[1-9]$/.test(k)) go(+k - 1);
+}
+document.addEventListener('keydown', onKey);
+$('#prevBtn').onclick = e => { e.currentTarget.blur(); prev(); };
+$('#nextBtn').onclick = e => { e.currentTarget.blur(); next(); };
+
+/* expose for testing */
+window.__deck = { parse, judge, demo, go, next, prev, setStep };
+
+addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (Number.isFinite(n) && n - 1 !== cur) go(n - 1); });
+const start = parseInt(location.hash.slice(1), 10);
+renderRecord(); renderCheck();
+slides[0].classList.add('active');
+go(Number.isFinite(start) ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>
