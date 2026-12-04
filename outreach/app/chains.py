@@ -61,10 +61,10 @@ class Chain:
             ### WHY NOW (verified facts): {proof}
             ### THE ASK: {ask}
             ### INSTRUCTION:
-            You write for Daentra. Daentra puts a camera and a small computer on the treatment
-            light in a dental exam room. It watches the visit and writes the coded record, with
-            nobody pressing anything. Daentra is bringing the same box to equine clinics where
-            racehorses are treated. Write one cold email to this lead.
+            You write for Daentra. In dental exam rooms, Daentra's camera watches the visit and
+            writes the coded record, with nobody pressing anything. For racehorses, Daentra is
+            building a standing camera the vet carries stall to stall. Write one cold email to
+            this lead.
             """ + RULES + """
             ### EMAIL (NO PREAMBLE):
             """

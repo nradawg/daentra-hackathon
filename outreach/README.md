@@ -24,8 +24,8 @@ Every draft is checked for dashes, a missing closing line, and a greeting with n
 
 | Segment | Who | What we offer |
 |---|---|---|
-| clinic_vet | Equine clinic and hospital vets | One unit on the treatment light in one room. Writes the record and drafts the HISA report. |
-| track_vet | Racetrack vets | A clinic room now, and a design partner seat for the barn camera. |
+| clinic_vet | Equine vets | A pilot camera on a stand they carry to each horse. Writes the record and drafts the HISA report. |
+| track_vet | Racetrack vets | First pilot cameras for their rounds, stall to stall. |
 | owner | Racehorse owners | Verified records on their horses, itemized on the vet bill. |
 | trainer | Trainers | A record that protects the honest barns. |
 | insurer | Equine insurers | Verified records that cut disputed claims. |
@@ -34,7 +34,7 @@ Offers and proof lines live in `offers.csv`. Edit that file, not the code.
 
 ## Who pays (our proposal)
 
-The vet buys the box: a one time install per room, like Daentra's $695 per dental room. A small per treatment fee goes on the vet bill the owner already pays, like Daentra's $1 per dental visit. Later, insurers pay or give a discount, because a verified record lowers their risk. No horse prices are set yet.
+The vet carries the camera, so the vet buys it, starting at Daentra's dental price of $695. A small per treatment fee goes on the vet bill the owner already pays, like Daentra's $1 per dental visit. Later, insurers pay or give a discount, because a verified record lowers their risk. No horse prices are set yet.
 
 ## Where it came from
 
